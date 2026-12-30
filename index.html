@@ -1,73 +1,109 @@
 const SHEET_NAME = 'Student Data';
 const PHOTO_FOLDER = 'AL Chemist Student Photos';
+
 const HEADERS = [
   'Timestamp', 'Name', 'Father Name', 'Caste', 'Gender',
   'Date of Birth', 'CNIC No', 'B-Form No', 'Contact',
   'Class', 'Address', 'Photo Link'
 ];
 
-function getSheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  let sheet = ss.getSheetByName(SHEET_NAME);
+function getSheet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) {
     sheet = ss.insertSheet(SHEET_NAME);
     sheet.appendRow(HEADERS);
-    const hr = sheet.getRange(1, 1, 1, HEADERS.length);
-    hr.setFontWeight('bold').setBackground('#0b3d91').setFontColor('#ffffff');
+    sheet.getRange(1, 1, 1, HEADERS.length)
+      .setFontWeight('bold')
+      .setBackground('#0b3d91')
+      .setFontColor('#ffffff');
     sheet.setFrozenRows(1);
   }
   return sheet;
 }
 
-function getPhotoFolder_() {
-  const it = DriveApp.getFoldersByName(PHOTO_FOLDER);
-  return it.hasNext() ? it.next() : DriveApp.createFolder(PHOTO_FOLDER);
+function getPhotoFolder() {
+  var folders = DriveApp.getFoldersByName(PHOTO_FOLDER);
+  if (folders.hasNext()) {
+    return folders.next();
+  }
+  return DriveApp.createFolder(PHOTO_FOLDER);
 }
 
 function doPost(e) {
   try {
-    const sheet = getSheet_();
-    const data = JSON.parse(e.postData.contents);
-    let photoUrl = '';
+    var sheet = getSheet();
+    var data = JSON.parse(e.postData.contents);
+
+    var photoUrl = '';
     if (data.photo && data.photo.indexOf('data:image') === 0) {
       try {
-        const parts = data.photo.split(',');
-        const ct = parts[0].match(/:(.*?);/)[1];
-        const bytes = Utilities.base64Decode(parts[1]);
-        const safe = (data.name || 'Student').replace(/[^a-zA-Z0-9]/g, '_');
-        const blob = Utilities.newBlob(bytes, ct, safe + '_' + Date.now() + '.jpg');
-        const file = getPhotoFolder_().createFile(blob);
+        var parts = data.photo.split(',');
+        var contentType = parts[0].match(/:(.*?);/)[1];
+        var bytes = Utilities.base64Decode(parts[1]);
+        var safeName = (data.name || 'Student').replace(/[^a-zA-Z0-9]/g, '_');
+        var blob = Utilities.newBlob(bytes, contentType, safeName + '_' + Date.now() + '.jpg');
+        var file = getPhotoFolder().createFile(blob);
         file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
         photoUrl = 'https://drive.google.com/thumbnail?id=' + file.getId() + '&sz=w400';
-      } catch (photoErr) { photoUrl = 'Upload failed'; }
+      } catch (photoErr) {
+        photoUrl = 'Upload failed';
+      }
     }
+
     sheet.appendRow([
-      new Date(), data.name || '', data.father || '', data.caste || '',
-      data.gender || '', data.dob || '', data.cnic || '', data.bform || '',
-      data.contact || '', data.cls || '', data.address || '', photoUrl
+      new Date(),
+      data.name || '',
+      data.father || '',
+      data.caste || '',
+      data.gender || '',
+      data.dob || '',
+      data.cnic || '',
+      data.bform || '',
+      data.contact || '',
+      data.cls || '',
+      data.address || '',
+      photoUrl
     ]);
-    return ContentService.createTextOutput(JSON.stringify({ status: 'success' })).setMimeType(ContentService.MimeType.JSON);
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'success' }))
+      .setMimeType(ContentService.MimeType.JSON);
+
   } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: err.message })).setMimeType(ContentService.MimeType.JSON);
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'error', message: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
   }
 }
 
 function doGet(e) {
   try {
-    const sheet = getSheet_();
-    const values = sheet.getDataRange().getValues();
+    var sheet = getSheet();
+    var values = sheet.getDataRange().getValues();
     if (values.length <= 1) {
-      return ContentService.createTextOutput(JSON.stringify({ status: 'success', records: [] })).setMimeType(ContentService.MimeType.JSON);
+      return ContentService
+        .createTextOutput(JSON.stringify({ status: 'success', records: [] }))
+        .setMimeType(ContentService.MimeType.JSON);
     }
-    const headers = values[0];
-    const records = [];
-    for (let i = 1; i < values.length; i++) {
-      const obj = {};
-      for (let j = 0; j < headers.length; j++) obj[headers[j]] = values[i][j];
+
+    var headers = values[0];
+    var records = [];
+    for (var i = 1; i < values.length; i++) {
+      var obj = {};
+      for (var j = 0; j < headers.length; j++) {
+        obj[headers[j]] = values[i][j];
+      }
       records.push(obj);
     }
-    return ContentService.createTextOutput(JSON.stringify({ status: 'success', records: records })).setMimeType(ContentService.MimeType.JSON);
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'success', records: records }))
+      .setMimeType(ContentService.MimeType.JSON);
+
   } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({ status: 'error', message: err.message })).setMimeType(ContentService.MimeType.JSON);
+    return ContentService
+      .createTextOutput(JSON.stringify({ status: 'error', message: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
   }
 }
