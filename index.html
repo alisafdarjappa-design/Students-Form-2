@@ -1,1084 +1,666 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AL CHEMIST COMPUTER CENTER KOT LALU — Student Registration & ID Card</title>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@600;800;900&display=swap');
-  *{box-sizing:border-box;}
-  :root{
-    --navy:#0b3d91;--navy-dark:#072a66;--navy-light:#164e9f;
-    --green:#16803c;--green-light:#e8f5e9;--green-bright:#22c55e;
-    --gold:#fde047;--amber:#d97706;--purple:#7c3aed;
-    --pink:#ec4899;--cyan:#06b6d4;--orange:#f97316;
-    --card:#ffffff;--text:#1e293b;--muted:#64748b;
-    --border:#cbd5e1;--border-light:#e2e8f0;
-    --shadow-sm:0 2px 8px rgba(15,23,42,.06);
-    --shadow-md:0 8px 24px rgba(15,23,42,.08);
-    --shadow-lg:0 18px 45px rgba(15,23,42,.18);
-    --shadow-3d:0 1px 0 #fff inset, 0 -1px 0 rgba(0,0,0,.05) inset, 0 10px 22px rgba(15,23,42,.12), 0 22px 40px -18px rgba(11,61,145,.28);
-    --radius:18px;
-  }
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;padding:24px 16px;
-    font-family:'Inter','Segoe UI',Tahoma,Arial,sans-serif;
-    background:
-      radial-gradient(1200px 600px at 10% -10%, rgba(11,61,145,.14), transparent 60%),
-      radial-gradient(900px 500px at 110% 10%, rgba(6,182,212,.14), transparent 55%),
-      radial-gradient(700px 400px at 50% 110%, rgba(124,58,237,.12), transparent 60%),
-      linear-gradient(160deg,#eef4fb 0%,#dbe7f5 100%);
-    color:var(--text);min-height:100vh;
-    -webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative;
-  }
-  body::before,body::after{
-    content:"";position:fixed;border-radius:50%;pointer-events:none;z-index:0;
-    filter:blur(50px);opacity:.55;
-  }
-  body::before{width:420px;height:420px;left:-140px;top:10%;
-    background:radial-gradient(circle at 30% 30%, rgba(11,61,145,.45), transparent 70%);
-    animation:float1 14s ease-in-out infinite;}
-  body::after{width:380px;height:380px;right:-120px;bottom:8%;
-    background:radial-gradient(circle at 70% 70%, rgba(6,182,212,.45), transparent 70%);
-    animation:float2 16s ease-in-out infinite;}
-  @keyframes float1{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(30px,40px) scale(1.08);}}
-  @keyframes float2{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-30px,-30px) scale(1.06);}}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AL CHEMIST COMPUTER CENTER KOT LALU — Student Registration & ID Card</title>
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@600;800;900&display=swap');
+        *{box-sizing:border-box;}
+        :root{
+            --navy:#0b3d91;--navy-dark:#072a66;--navy-light:#164e9f;
+            --green:#16803c;--green-light:#e8f5e9;--green-bright:#22c55e;
+            --gold:#fde047;--amber:#d97706;--purple:#7c3aed;
+            --pink:#ec4899;--cyan:#06b6d4;--orange:#f97316;
+            --card:#ffffff;--text:#1e293b;--muted:#64748b;
+            --border:#cbd5e1;--border-light:#e2e8f0;
+            --shadow-sm:0 2px 8px rgba(15,23,42,.06);
+            --shadow-md:0 8px 24px rgba(15,23,42,.08);
+            --shadow-lg:0 18px 45px rgba(15,23,42,.18);
+            --shadow-3d:0 1px 0 #fff inset, 0 -1px 0 rgba(0,0,0,.05) inset, 0 10px 22px rgba(15,23,42,.12), 0 22px 40px -18px rgba(11,61,145,.28);
+            --radius:18px;
+        }
+        html{scroll-behavior:smooth;}
+        body{
+            margin:0;padding:24px 16px;
+            font-family:'Inter','Segoe UI',Tahoma,Arial,sans-serif;
+            background: radial-gradient(1200px 600px at 10% -10%, rgba(11,61,145,.14), transparent 60%), radial-gradient(900px 500px at 110% 10%, rgba(6,182,212,.14), transparent 55%), radial-gradient(700px 400px at 50% 110%, rgba(124,58,237,.12), transparent 60%), linear-gradient(160deg,#eef4fb 0%,#dbe7f5 100%);
+            color:var(--text);min-height:100vh;
+            -webkit-font-smoothing:antialiased;overflow-x:hidden;position:relative;
+        }
+        body::before,body::after{content:"";position:fixed;border-radius:50%;pointer-events:none;z-index:0;filter:blur(50px);opacity:.55;}
+        body::before{width:420px;height:420px;left:-140px;top:10%;background:radial-gradient(circle at 30% 30%, rgba(11,61,145,.45), transparent 70%);animation:float1 14s ease-in-out infinite;}
+        body::after{width:380px;height:380px;right:-120px;bottom:8%;background:radial-gradient(circle at 70% 70%, rgba(6,182,212,.45), transparent 70%);animation:float2 16s ease-in-out infinite;}
+        @keyframes float1{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(30px,40px) scale(1.08);}}
+        @keyframes float2{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(-30px,-30px) scale(1.06);}}
+        .container{max-width:1180px;margin:0 auto;position:relative;z-index:1;}
+        
+        /* HEADER STYLES */
+        .header-banner{background:linear-gradient(135deg,#ffffff 0%,#f0f7ff 50%,#f0fdf4 100%);border-radius:24px;padding:26px 28px;margin-bottom:24px;box-shadow:var(--shadow-3d);border-top:5px solid var(--navy);border-bottom:5px solid var(--cyan);display:flex;align-items:center;gap:22px;flex-wrap:wrap;position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.16,1,.3,1), box-shadow .35s ease;}
+        .header-banner:hover{transform:translateY(-3px);}
+        .header-banner::before{content:"01001000 01001001 01000001 01001001 01000011 01001100 01001111 01010101 01000100 01010011 01000101 01000011 01010101 01010010 01000101";position:absolute;inset:0;font-family:'Courier New',monospace;font-size:14px;letter-spacing:2px;color:rgba(6,182,212,.10);line-height:1.4;word-break:break-all;padding:6px;animation:binaryScroll 20s linear infinite;pointer-events:none;white-space:pre-wrap;}
+        @keyframes binaryScroll{0%{transform:translateY(0);} 100%{transform:translateY(-50%);} }
+        .header-banner::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 25%, rgba(6,182,212,.18), transparent 45%), radial-gradient(circle at 15% 80%, rgba(11,61,145,.12), transparent 45%), linear-gradient(120deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);animation:sheen 6s linear infinite;pointer-events:none;mix-blend-mode:screen;}
+        @keyframes sheen{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+        .logo-wrap{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;z-index:2;}
+        .logo-box{width:118px;height:118px;border-radius:50%;border:4px solid var(--navy);box-shadow:0 0 0 6px rgba(11,61,145,.08), 0 10px 24px rgba(11,61,145,.22), 0 2px 0 #fff inset;background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;transition:transform .4s cubic-bezier(.16,1,.3,1);position:relative;}
+        .logo-box::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px dashed rgba(6,182,212,.5);animation:spinRing 10s linear infinite;pointer-events:none;}
+        @keyframes spinRing{to{transform:rotate(360deg);}}
+        .logo-box:hover{transform:scale(1.06) rotate(-3deg);}
+        .logo-box img{width:100%;height:100%;object-fit:contain;position:relative;z-index:1;}
+        
+        .hero-tech-visual{flex:0 0 auto;width:150px;height:150px;position:relative;z-index:2;display:flex;align-items:center;justify-content:center;}
+        .hero-tech-visual svg{width:100%;height:100%;filter:drop-shadow(0 6px 14px rgba(11,61,145,.3));animation:techFloat 4s ease-in-out infinite;}
+        @keyframes techFloat{0%,100%{transform:translateY(0) rotate(0deg);} 50%{transform:translateY(-6px) rotate(2deg);}}
+        .ai-pulse{animation:aiPulse 2s ease-in-out infinite;transform-origin:center;}
+        @keyframes aiPulse{0%,100%{opacity:1;transform:scale(1);} 50%{opacity:.65;transform:scale(1.08);}}
+        .screen-glow{animation:screenGlow 3s ease-in-out infinite;}
+        @keyframes screenGlow{0%,100%{filter:drop-shadow(0 0 4px rgba(6,182,212,.6));} 50%{filter:drop-shadow(0 0 14px rgba(6,182,212,1));}}
+        
+        .header-text{flex:1;min-width:260px;text-align:center;z-index:2;}
+        .header-text h1{margin:0 0 12px;font-size:28px;font-weight:900;letter-spacing:.8px;text-transform:uppercase;line-height:1.25;font-family:'Orbitron','Inter',sans-serif;background:linear-gradient(135deg,#072a66 0%,#0b3d91 30%,#164e9f 55%,#0891b2 80%,#0e7490 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 4px rgba(11,61,145,.2));animation:headingGlow 4s ease-in-out infinite;}
+        @keyframes headingGlow{0%,100%{filter:drop-shadow(0 2px 4px rgba(11,61,145,.2));} 50%{filter:drop-shadow(0 4px 12px rgba(6,182,212,.45));}}
+        .header-text h1 .kotlalu-gold{background:linear-gradient(90deg,#f59e0b,#fbbf24,#f59e0b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+        .affiliate-line{display:inline-block;background:linear-gradient(135deg,#e8f5e9,#d1fae5);color:#14532d;font-size:13px;font-weight:700;padding:6px 18px;border-radius:999px;border:1px solid #86efac;margin-bottom:8px;box-shadow:0 2px 6px rgba(22,128,60,.12);}
+        .admin-line{background:linear-gradient(135deg,var(--navy),var(--navy-light));color:#fff;font-size:13px;font-weight:600;padding:7px 20px;border-radius:10px;display:inline-flex;align-items:center;gap:8px;}
+        .admin-line span{color:var(--gold);font-weight:800;}
+        .admin-avatar{width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.85);background:#fff;}
+        .admin-login-btn{position:absolute;top:14px;right:16px;z-index:5;background:#f1f5f9;color:#475569;border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;cursor:pointer;transition:.2s;font-family:inherit;}
+        .admin-login-btn:hover{background:var(--navy);color:#fff;border-color:var(--navy);transform:translateY(-2px);}
+        
+        /* CARDS & CONTAINERS */
+        .card{background:linear-gradient(135deg,#ffffff 0%,#fbfdff 100%);border-radius:var(--radius);padding:26px 28px;box-shadow:var(--shadow-3d);margin-bottom:22px;border:1px solid rgba(226,232,240,.8);transition:transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s ease;position:relative;overflow:hidden;}
+        .card:hover{transform:translateY(-4px);}
+        .card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#0b3d91,#06b6d4,#22c55e,#f59e0b,#ec4899,#7c3aed,#0b3d91);background-size:300% 100%;animation:rainbowSlide 8s linear infinite;}
+        @keyframes rainbowSlide{0%{background-position:0% 50%;} 100%{background-position:300% 50%;}}
+        .section-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin:0 0 22px;padding-bottom:14px;border-bottom:2px solid var(--border-light);}
+        .section-title{font-size:18px;font-weight:800;margin:0;display:flex;align-items:center;gap:8px;background:linear-gradient(90deg,#0b3d91,#06b6d4,#16803c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+        .section-title::before{content:"";width:4px;height:22px;border-radius:4px;background:linear-gradient(180deg,#0b3d91,#06b6d4,#16803c);}
+        .section-subtitle{font-size:12.5px;color:var(--muted);margin:0;}
+        
+        .center-name-banner{background:linear-gradient(135deg,rgba(11,61,145,.08),rgba(6,182,212,.08),rgba(22,128,60,.08));border:1.5px solid rgba(11,61,145,.18);border-radius:14px;padding:14px 20px;margin-bottom:20px;text-align:center;position:relative;overflow:hidden;}
+        .center-name-banner::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#0b3d91,#06b6d4,#22c55e,#0b3d91);background-size:200% 100%;animation:rainbowSlide 6s linear infinite;}
+        .center-name-banner .cn-label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;}
+        .center-name-banner .cn-name{font-size:20px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;background:linear-gradient(135deg,#072a66,#0b3d91,#0891b2);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+        .center-name-banner .cn-name span{background:linear-gradient(90deg,#16803c,#22c55e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+        
+        /* BEAUTIFIED FORM FIELDS */
+        .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;}
+        .field{position:relative;padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#ffffff 0%,#f8fbff 100%);border:2px solid var(--border-light);transition:transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s ease, border-color .3s ease;box-shadow:var(--shadow-sm);}
+        .field:hover{transform:translateY(-3px);border-color:#06b6d4;box-shadow:0 10px 25px rgba(11,61,145,.12);}
+        
+        /* Vibrant Left Accent Borders */
+        .field:nth-child(1){border-left:5px solid #0b3d91;}
+        .field:nth-child(2){border-left:5px solid #16803c;}
+        .field:nth-child(3){border-left:5px solid #d97706;}
+        .field:nth-child(4){border-left:5px solid #7c3aed;}
+        .field:nth-child(5){border-left:5px solid #06b6d4;}
+        .field:nth-child(6){border-left:5px solid #ec4899;}
+        .field:nth-child(7){border-left:5px solid #f97316;}
+        .field:nth-child(8){border-left:5px solid #0891b2;}
+        .field:nth-child(9){border-left:5px solid #16a34a;}
+        .field:nth-child(10){border-left:5px solid #dc2626;}
+        
+        .field label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;margin-bottom:8px;color:#1e293b;letter-spacing:.3px;}
+        .field label i{color:#0b3d91;font-size:15px;width:18px;text-align:center;}
+        .field label .req{color:#dc2626;margin-left:2px;}
+        .field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:10px;font-size:14px;font-family:inherit;background:#ffffff;color:var(--text);outline:none;transition:border-color .2s, box-shadow .2s;box-shadow:inset 0 1px 2px rgba(0,0,0,0.02);}
+        .field textarea{resize:vertical;min-height:85px;}
+        .field input:focus,.field select:focus,.field textarea:focus{border-color:#06b6d4;background:#fff;box-shadow:0 0 0 5px rgba(6,182,212,.22), 0 4px 12px rgba(6,182,212,.15);}
+        .field.full{grid-column:1/-1;}
+        
+        /* PHOTO BOX */
+        .photo-box{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin-top:24px;padding:22px;border:3px dashed #06b6d4;border-radius:20px;background:linear-gradient(135deg,#f0f9ff,#ecfeff,#f0fdf4);background-size:300% 300%;animation:gradientShift 6s ease infinite;transition:all .3s ease;}
+        @keyframes gradientShift{0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;}}
+        .photo-box:hover{border-color:#0b3d91;box-shadow:0 12px 30px rgba(11,61,145,.15);}
+        .photo-preview{width:116px;height:142px;border:3px dashed #0b3d91;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff;color:#94a3b8;font-size:12px;text-align:center;flex:0 0 auto;box-shadow:0 6px 16px rgba(11,61,145,.15);}
+        .photo-preview img{width:100%;height:100%;object-fit:cover;}
+        .photo-tools{display:flex;flex-direction:column;gap:10px;flex:1;min-width:220px;}
+        .photo-tools label{font-size:14px;font-weight:800;color:#0b3d91;display:flex;align-items:center;gap:8px;}
+        .photo-tools small{color:var(--muted);font-size:12px;}
 
-  .container{max-width:1180px;margin:0 auto;position:relative;z-index:1;}
-
-  /* ---------- HEADER WITH TECH ANIMATIONS ---------- */
-  .header-banner{
-    background:linear-gradient(135deg,#ffffff 0%,#f0f7ff 50%,#f0fdf4 100%);
-    border-radius:24px;padding:26px 28px;margin-bottom:24px;
-    box-shadow:var(--shadow-3d);
-    border-top:5px solid var(--navy);border-bottom:5px solid var(--cyan);
-    display:flex;align-items:center;gap:22px;flex-wrap:wrap;position:relative;
-    overflow:hidden;transform-style:preserve-3d;
-    transition:transform .5s cubic-bezier(.16,1,.3,1), box-shadow .35s ease;
-  }
-  .header-banner:hover{transform:translateY(-3px);}
-  /* Matrix / binary code rain behind header */
-  .header-banner::before{
-    content:"01001000 01001001 01000001 01001001 01000011 01001100 01001111 01010101 01000100 01010011 01000101 01000011 01010101 01010010 01000101";
-    position:absolute;inset:0;
-    font-family:'Courier New',monospace;font-size:14px;letter-spacing:2px;
-    color:rgba(6,182,212,.10);
-    line-height:1.4;word-break:break-all;padding:6px;
-    animation:binaryScroll 20s linear infinite;
-    pointer-events:none;white-space:pre-wrap;
-  }
-  @keyframes binaryScroll{
-    0%{transform:translateY(0);}
-    100%{transform:translateY(-50%);}
-  }
-  .header-banner::after{
-    content:"";position:absolute;inset:0;
-    background:
-      radial-gradient(circle at 85% 25%, rgba(6,182,212,.18), transparent 45%),
-      radial-gradient(circle at 15% 80%, rgba(11,61,145,.12), transparent 45%),
-      linear-gradient(120deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);
-    animation:sheen 6s linear infinite;
-    pointer-events:none;mix-blend-mode:screen;
-  }
-  @keyframes sheen{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
-
-  .logo-wrap{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;z-index:2;}
-  .logo-box{
-    width:118px;height:118px;border-radius:50%;
-    border:4px solid var(--navy);
-    box-shadow:0 0 0 6px rgba(11,61,145,.08), 0 10px 24px rgba(11,61,145,.22), 0 2px 0 #fff inset;
-    background:#fff;overflow:hidden;display:flex;align-items:center;justify-content:center;
-    transition:transform .4s cubic-bezier(.16,1,.3,1);
-    position:relative;
-  }
-  .logo-box::after{
-    content:"";position:absolute;inset:-4px;border-radius:50%;
-    border:2px dashed rgba(6,182,212,.5);
-    animation:spinRing 10s linear infinite;
-    pointer-events:none;
-  }
-  @keyframes spinRing{to{transform:rotate(360deg);}}
-  .logo-box:hover{transform:scale(1.06) rotate(-3deg);}
-  .logo-box img{width:100%;height:100%;object-fit:contain;position:relative;z-index:1;}
-
-  /* HERO COMPUTER/AI VISUAL */
-  .hero-tech-visual{
-    flex:0 0 auto;width:150px;height:150px;position:relative;z-index:2;
-    display:flex;align-items:center;justify-content:center;
-  }
-  .hero-tech-visual svg{
-    width:100%;height:100%;
-    filter:drop-shadow(0 6px 14px rgba(11,61,145,.3));
-    animation:techFloat 4s ease-in-out infinite;
-  }
-  @keyframes techFloat{
-    0%,100%{transform:translateY(0) rotate(0deg);}
-    50%{transform:translateY(-6px) rotate(2deg);}
-  }
-  .hero-tech-visual .ai-pulse{
-    animation:aiPulse 2s ease-in-out infinite;
-    transform-origin:center;
-  }
-  @keyframes aiPulse{
-    0%,100%{opacity:1;transform:scale(1);}
-    50%{opacity:.65;transform:scale(1.08);}
-  }
-  .hero-tech-visual .screen-glow{
-    animation:screenGlow 3s ease-in-out infinite;
-  }
-  @keyframes screenGlow{
-    0%,100%{filter:drop-shadow(0 0 4px rgba(6,182,212,.6));}
-    50%{filter:drop-shadow(0 0 14px rgba(6,182,212,1));}
-  }
-
-  .header-text{flex:1;min-width:260px;text-align:center;z-index:2;}
-  .header-text h1{
-    margin:0 0 12px;font-size:28px;font-weight:900;letter-spacing:.8px;
-    text-transform:uppercase;line-height:1.25;
-    font-family:'Orbitron','Inter',sans-serif;
-    background:linear-gradient(135deg,#072a66 0%,#0b3d91 30%,#164e9f 55%,#0891b2 80%,#0e7490 100%);
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-    filter:drop-shadow(0 2px 4px rgba(11,61,145,.2));
-    animation:headingGlow 4s ease-in-out infinite;
-  }
-  @keyframes headingGlow{
-    0%,100%{filter:drop-shadow(0 2px 4px rgba(11,61,145,.2));}
-    50%{filter:drop-shadow(0 4px 12px rgba(6,182,212,.45));}
-  }
-  .header-text h1 .kotlalu-gold{
-    background:linear-gradient(90deg,#f59e0b,#fbbf24,#f59e0b);
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  }
-
-  .affiliate-line{
-    display:inline-block;background:linear-gradient(135deg,#e8f5e9,#d1fae5);
-    color:#14532d;font-size:13px;font-weight:700;padding:6px 18px;border-radius:999px;
-    border:1px solid #86efac;margin-bottom:8px;
-    box-shadow:0 2px 6px rgba(22,128,60,.12);
-  }
-  .admin-line{
-    background:linear-gradient(135deg,var(--navy),var(--navy-light));
-    color:#fff;font-size:13px;font-weight:600;padding:7px 20px;border-radius:10px;
-    display:inline-flex;align-items:center;gap:8px;
-  }
-  .admin-line span{color:var(--gold);font-weight:800;}
-  .admin-avatar{width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.85);background:#fff;}
-  .admin-login-btn{
-    position:absolute;top:14px;right:16px;z-index:5;
-    background:#f1f5f9;color:#475569;border:1px solid var(--border);
-    border-radius:999px;padding:6px 14px;font-size:12px;font-weight:700;
-    cursor:pointer;transition:.2s;font-family:inherit;
-  }
-  .admin-login-btn:hover{background:var(--navy);color:#fff;border-color:var(--navy);transform:translateY(-2px);}
-
-  /* ---------- CARDS ---------- */
-  .card{
-    background:linear-gradient(135deg,#ffffff 0%,#fbfdff 100%);
-    border-radius:var(--radius);padding:26px 28px;
-    box-shadow:var(--shadow-3d);margin-bottom:22px;
-    border:1px solid rgba(226,232,240,.8);
-    transition:transform .35s cubic-bezier(.16,1,.3,1), box-shadow .35s ease;
-    position:relative;overflow:hidden;
-  }
-  .card:hover{transform:translateY(-4px);}
-  .card::before{
-    content:"";position:absolute;top:0;left:0;right:0;height:4px;
-    background:linear-gradient(90deg,#0b3d91,#06b6d4,#22c55e,#f59e0b,#ec4899,#7c3aed,#0b3d91);
-    background-size:300% 100%;
-    animation:rainbowSlide 8s linear infinite;
-  }
-  @keyframes rainbowSlide{
-    0%{background-position:0% 50%;}
-    100%{background-position:300% 50%;}
-  }
-  .section-header{
-    display:flex;align-items:center;justify-content:space-between;
-    flex-wrap:wrap;gap:10px;margin:0 0 22px;padding-bottom:14px;
-    border-bottom:2px solid var(--border-light);
-  }
-  .section-title{
-    font-size:18px;font-weight:800;margin:0;
-    display:flex;align-items:center;gap:8px;
-    background:linear-gradient(90deg,#0b3d91,#06b6d4,#16803c);
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  }
-  .section-title::before{
-    content:"";width:4px;height:22px;border-radius:4px;
-    background:linear-gradient(180deg,#0b3d91,#06b6d4,#16803c);
-  }
-  .section-subtitle{font-size:12.5px;color:var(--muted);margin:0;}
-
-  /* ---------- CENTER NAME BANNER ---------- */
-  .center-name-banner{
-    background:linear-gradient(135deg,rgba(11,61,145,.08),rgba(6,182,212,.08),rgba(22,128,60,.08));
-    border:1.5px solid rgba(11,61,145,.18);
-    border-radius:14px;padding:14px 20px;margin-bottom:20px;
-    text-align:center;position:relative;overflow:hidden;
-  }
-  .center-name-banner::before{
-    content:"";position:absolute;top:0;left:0;right:0;height:3px;
-    background:linear-gradient(90deg,#0b3d91,#06b6d4,#22c55e,#0b3d91);
-    background-size:200% 100%;
-    animation:rainbowSlide 6s linear infinite;
-  }
-  .center-name-banner .cn-label{
-    font-size:11px;font-weight:700;color:var(--muted);
-    text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px;
-  }
-  .center-name-banner .cn-name{
-    font-size:20px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;
-    background:linear-gradient(135deg,#072a66,#0b3d91,#0891b2);
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  }
-  .center-name-banner .cn-name span{
-    background:linear-gradient(90deg,#16803c,#22c55e);
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  }
-
-  /* ---------- COLORFUL STUDENT FORM ---------- */
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;}
-  .field{
-    position:relative;padding:12px 14px;border-radius:14px;
-    background:linear-gradient(135deg,#ffffff 0%,#f8fbff 100%);
-    border:1.5px solid var(--border-light);
-    transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
-  }
-  .field:hover{
-    transform:translateY(-2px);
-    box-shadow:0 8px 20px rgba(11,61,145,.10);
-  }
-  /* Colorful left accent bars for each field */
-  .field:nth-child(1){border-left:4px solid #0b3d91;}
-  .field:nth-child(2){border-left:4px solid #16803c;}
-  .field:nth-child(3){border-left:4px solid #d97706;}
-  .field:nth-child(4){border-left:4px solid #7c3aed;}
-  .field:nth-child(5){border-left:4px solid #06b6d4;}
-  .field:nth-child(6){border-left:4px solid #ec4899;}
-  .field:nth-child(7){border-left:4px solid #f97316;}
-  .field:nth-child(8){border-left:4px solid #0891b2;}
-  .field:nth-child(9){border-left:4px solid #16a34a;}
-  .field:nth-child(10){border-left:4px solid #dc2626;}
-
-  .field label{
-    display:block;font-size:12.5px;font-weight:800;margin-bottom:6px;
-    color:#1e293b;letter-spacing:.2px;
-  }
-  .field label .req{color:#dc2626;margin-left:2px;}
-  .field input,.field select,.field textarea{
-    width:100%;padding:10px 12px;border:1.5px solid var(--border);
-    border-radius:9px;font-size:14px;font-family:inherit;
-    background:#ffffff;color:var(--text);outline:none;
-    transition:border-color .18s, box-shadow .18s, transform .18s;
-  }
-  .field textarea{resize:vertical;min-height:78px;}
-  .field input:focus,.field select:focus,.field textarea:focus{
-    border-color:#06b6d4;background:#fff;
-    box-shadow:0 0 0 4px rgba(6,182,212,.20), 0 4px 10px rgba(6,182,212,.15);
-  }
-  .field.full{grid-column:1/-1;}
-
-  /* ---------- PHOTO BOX (colorful animated border) ---------- */
-  .photo-box{
-    display:flex;gap:18px;align-items:center;flex-wrap:wrap;
-    margin-top:22px;padding:18px;
-    border:2.5px dashed #06b6d4;
-    border-radius:16px;
-    background:linear-gradient(135deg,#f0f9ff,#ecfeff,#f0fdf4);
-    background-size:300% 300%;
-    animation:gradientShift 6s ease infinite;
-    transition:border-color .2s;
-  }
-  @keyframes gradientShift{
-    0%{background-position:0% 50%;}
-    50%{background-position:100% 50%;}
-    100%{background-position:0% 50%;}
-  }
-  .photo-box:hover{border-color:#0b3d91;}
-  .photo-preview{
-    width:110px;height:134px;border:2px dashed #0b3d91;border-radius:12px;
-    display:flex;align-items:center;justify-content:center;overflow:hidden;
-    background:#fff;color:#94a3b8;font-size:12px;text-align:center;flex:0 0 auto;
-    box-shadow:0 4px 12px rgba(11,61,145,.12);
-  }
-  .photo-preview img{width:100%;height:100%;object-fit:cover;}
-  .photo-tools{display:flex;flex-direction:column;gap:9px;flex:1;min-width:200px;}
-  .photo-tools label{font-size:13px;font-weight:800;color:#0b3d91;}
-  .photo-tools small{color:var(--muted);font-size:12px;}
-
-  /* ---------- BUTTONS ---------- */
-  .btn{
-    border:none;border-radius:11px;padding:11px 22px;font-size:14px;
-    font-weight:700;cursor:pointer;transition:transform .15s, box-shadow .18s;
-    font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:6px;
-    position:relative;overflow:hidden;
-  }
-  .btn:active{transform:translateY(2px) scale(.98);}
-  .btn:disabled{opacity:.6;cursor:not-allowed;}
-  .btn-primary{
-    background:linear-gradient(135deg,#0b3d91 0%,#164e9f 50%,#06b6d4 100%);
-    color:#fff;box-shadow:0 5px 0 #072a66, 0 10px 20px rgba(11,61,145,.35);
-  }
-  .btn-primary:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-2px);}
-  .btn-success{
-    background:linear-gradient(180deg,#1fa34a,#16803c 70%,#0f6b30);
-    color:#fff;box-shadow:0 5px 0 #0f6b30, 0 10px 20px rgba(22,128,60,.32);
-  }
-  .btn-success:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-2px);}
-  .btn-danger{
-    background:linear-gradient(180deg,#f87171,#dc2626 70%,#991b1b);
-    color:#fff;box-shadow:0 5px 0 #991b1b, 0 10px 20px rgba(220,38,38,.30);
-  }
-  .btn-light{
-    background:linear-gradient(180deg,#f1f5f9,#e2e8f0);
-    color:#334155;border:1px solid #cbd5e1;
-    box-shadow:0 3px 0 #cbd5e1, 0 6px 12px rgba(15,23,42,.10);
-  }
-  .btn-light:hover:not(:disabled){background:linear-gradient(180deg,#fff,#e2e8f0);transform:translateY(-2px);}
-  .btn-home{
-    background:linear-gradient(180deg,#ffffff,#f0fdf4);
-    color:var(--green);border:1.5px solid var(--green);font-weight:700;
-    box-shadow:0 4px 0 #15803d, 0 8px 16px rgba(22,128,60,.20);
-  }
-  .btn-home:hover:not(:disabled){background:linear-gradient(180deg,#f0fdf4,#dcfce7);transform:translateY(-2px);}
-  .btn-gold{
-    background:linear-gradient(180deg,#fde047,#eab308 70%,#a16207);
-    color:#3f2d00;font-weight:800;
-    box-shadow:0 5px 0 #a16207, 0 10px 20px rgba(234,179,8,.32);
-  }
-  .btn-gold:hover:not(:disabled){filter:brightness(1.05);transform:translateY(-2px);}
-  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;justify-content:center;}
-
-  /* Submit button shimmer */
-  #submitBtn{position:relative;overflow:hidden;}
-  #submitBtn::after{
-    content:"";position:absolute;top:0;left:-100%;width:60%;height:100%;
-    background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);
-    animation:btnShimmer 3s infinite;
-  }
-  @keyframes btnShimmer{
-    0%{left:-100%;}
-    60%{left:120%;}
-    100%{left:120%;}
-  }
-
-  /* ---------- ADMIN DASHBOARD ---------- */
-  .admin-header-bar{
-    display:flex;justify-content:space-between;align-items:center;
-    flex-wrap:wrap;gap:12px;margin-bottom:18px;padding:18px 22px;
-    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 50%,#0891b2 100%);
-    color:#fff;border-radius:18px;
-    box-shadow:0 10px 0 #061d4a, 0 20px 40px rgba(11,61,145,.40);
-    position:relative;overflow:hidden;
-  }
-  .admin-header-bar::before{
-    content:"01010 11001 01100 10010 10101 01110";
-    position:absolute;inset:0;
-    font-family:'Courier New',monospace;font-size:12px;
-    color:rgba(255,255,255,.10);letter-spacing:2px;padding:6px;
-    animation:binaryScroll 15s linear infinite;pointer-events:none;
-  }
-  .admin-header-bar h2{
-    margin:0;font-size:19px;font-weight:800;
-    display:flex;align-items:center;gap:8px;text-shadow:0 2px 4px rgba(0,0,0,.25);
-    position:relative;z-index:1;
-  }
-  .admin-tools{display:flex;gap:8px;flex-wrap:wrap;z-index:1;position:relative;}
-
-  /* ---------- STATS ---------- */
-  .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:14px;margin-bottom:20px;}
-  .stat-card{
-    background:linear-gradient(135deg,#ffffff 0%,#fbfdff 100%);
-    border-radius:16px;padding:18px 20px;box-shadow:var(--shadow-3d);
-    border-left:5px solid var(--navy);
-    transition:transform .3s cubic-bezier(.16,1,.3,1);
-  }
-  .stat-card:hover{transform:translateY(-5px);}
-  .stat-card.green{border-left-color:var(--green);}
-  .stat-card.amber{border-left-color:var(--amber);}
-  .stat-card.purple{border-left-color:var(--purple);}
-  .stat-label{font-size:11.5px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px;}
-  .stat-value{font-size:26px;font-weight:900;color:var(--navy);line-height:1;}
-  .stat-card.green .stat-value{color:var(--green);}
-  .stat-card.amber .stat-value{color:var(--amber);}
-  .stat-card.purple .stat-value{color:var(--purple);}
-
-  /* ---------- CLOUD STATUS ---------- */
-  .cloud-status{
-    border-radius:12px;padding:14px 18px;margin-bottom:18px;
-    font-size:13.5px;font-weight:500;display:flex;align-items:center;
-    gap:10px;flex-wrap:wrap;justify-content:space-between;box-shadow:var(--shadow-sm);
-  }
-  .cloud-status.ok{background:linear-gradient(135deg,#dcfce7,#bbf7d0);color:#166534;border:1px solid #86efac;}
-  .cloud-status.warn{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#92400e;border:1px solid #fcd34d;}
-
-  /* ---------- TABLE ---------- */
-  .toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px;}
-  .toolbar input{
-    flex:1;min-width:220px;padding:11px 15px;border:1.5px solid var(--border);
-    border-radius:10px;font-size:14px;font-family:inherit;background:#f8fafc;outline:none;
-  }
-  .toolbar input:focus{border-color:#06b6d4;background:#fff;box-shadow:0 0 0 4px rgba(6,182,212,.20);}
-  .count{font-size:13px;color:#475569;font-weight:700;white-space:nowrap;}
-  .table-wrap{overflow-x:auto;border-radius:14px;border:1px solid var(--border-light);background:#fff;box-shadow:var(--shadow-md);}
-  table{width:100%;border-collapse:collapse;font-size:13px;min-width:1020px;}
-  thead th{
-    background:linear-gradient(180deg,var(--navy-light),var(--navy));
-    color:#fff;padding:12px 10px;text-align:left;font-weight:700;
-    white-space:nowrap;position:sticky;top:0;font-size:12.5px;
-  }
-  tbody td{padding:11px 10px;border-bottom:1px solid #eef2f7;vertical-align:middle;}
-  tbody tr:nth-child(even){background:#f8fafc;}
-  tbody tr:hover{background:#eff6ff;}
-  td img{width:42px;height:52px;object-fit:cover;border-radius:8px;border:2px solid var(--border);}
-  .empty{text-align:center;padding:38px;color:#94a3b8;font-size:14px;font-weight:500;}
-  .mini-btn{
-    border:none;border-radius:7px;padding:6px 10px;font-size:11.5px;
-    cursor:pointer;font-weight:700;margin:2px;font-family:inherit;
-    transition:.15s;box-shadow:0 2px 0 rgba(0,0,0,.15), 0 4px 8px rgba(15,23,42,.12);
-    display:inline-block;
-  }
-  .mini-btn:hover{transform:translateY(-2px);}
-  .mini-id{background:linear-gradient(180deg,#60a5fa,#2563eb);color:#fff;}
-  .mini-edit{background:linear-gradient(180deg,#fbbf24,#f59e0b);color:#fff;}
-  .mini-del{background:linear-gradient(180deg,#f87171,#ef4444);color:#fff;}
-
-  /* ---------- MODAL ---------- */
-  .modal-overlay{
-    position:fixed;inset:0;background:rgba(15,23,42,.65);
-    backdrop-filter:blur(6px);display:none;align-items:center;
-    justify-content:center;z-index:100;padding:16px;
-  }
-  .modal-overlay.show{display:flex;}
-  .modal-box{
-    background:#fff;border-radius:20px;max-width:620px;width:100%;
-    max-height:90vh;overflow-y:auto;padding:26px 28px;
-    box-shadow:0 30px 60px rgba(0,0,0,.30);
-    animation:slideUp .3s cubic-bezier(.16,1,.3,1);
-  }
-  @keyframes slideUp{from{opacity:0;transform:translateY(22px) scale(.96);}to{opacity:1;transform:translateY(0) scale(1);}}
-  .modal-box h3{margin:0 0 18px;color:var(--navy);font-size:19px;font-weight:800;display:flex;align-items:center;gap:8px;}
-
-  /* ---------- ID CARD GENERATOR STYLES ---------- */
-  #idCardModal .modal-box{
-    max-width:1080px;
-    background:linear-gradient(135deg,#eef4fb,#e6f4ea);
-    padding:22px;
-  }
-  .idcard-toolbar{
-    display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;align-items:center;
-    margin-bottom:18px;padding:12px 16px;background:#fff;border-radius:14px;
-    box-shadow:var(--shadow-sm);
-  }
-  .idcard-toolbar h3{margin:0;font-size:17px;color:var(--navy);}
-  .idcard-toolbar .tool-btns{display:flex;gap:8px;flex-wrap:wrap;}
-
-  .idcard-grid{
-    display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
-    gap:22px;justify-items:center;align-items:start;
-  }
-
-  .id-card-wrap{
-    width:360px;height:570px;max-width:100%;
-    background:#0b3d91;
-    padding:10px;border-radius:20px;
-    box-shadow:0 18px 40px rgba(11,61,145,.35), 0 4px 12px rgba(0,0,0,.2);
-    position:relative;
-    font-family:'Inter',Arial,sans-serif;
-  }
-  .id-card-inner{
-    width:100%;height:100%;
-    background:linear-gradient(180deg,#ffffff 0%,#f0fdf4 100%);
-    border-radius:13px;overflow:hidden;
-    display:flex;flex-direction:column;
-    position:relative;
-  }
-
-  /* FRONT CARD */
-  .id-front-header{
-    background:linear-gradient(135deg,#0b3d91 0%,#164e9f 45%,#0f6b56 100%);
-    padding:11px 13px;
-    display:flex;align-items:center;gap:10px;
-    color:#fff;
-    border-bottom:3px solid #fde047;
-  }
-  .id-front-header .id-logo{
-    width:58px;height:58px;border-radius:50%;
-    background:#fff;border:2.5px solid #fde047;
-    overflow:hidden;flex-shrink:0;
-    display:flex;align-items:center;justify-content:center;
-    box-shadow:0 3px 8px rgba(0,0,0,.3);
-  }
-  .id-front-header .id-logo img{width:100%;height:100%;object-fit:contain;}
-  .id-front-header .id-title{flex:1;text-align:center;}
-  .id-front-header .id-title .t1{
-    font-size:14.5px;font-weight:900;letter-spacing:.4px;
-    color:#ffffff;text-transform:uppercase;line-height:1.15;
-    text-shadow:0 1px 2px rgba(0,0,0,.35);
-  }
-  .id-front-header .id-title .t2{
-    font-size:14px;font-weight:900;letter-spacing:1px;
-    color:#fde047;text-transform:uppercase;line-height:1.15;
-    margin-top:1px;
-  }
-  .id-front-header .id-title .t3{
-    font-size:8px;font-weight:600;color:#dbeafe;margin-top:2px;
-  }
-  .id-front-header .id-title .t4{
-    font-size:8px;font-weight:800;color:#86efac;margin-top:1px;
-  }
-
-  .id-front-body{
-    flex:1;display:flex;gap:12px;padding:13px 13px 10px 13px;
-  }
-  .id-left-col{width:122px;flex-shrink:0;display:flex;flex-direction:column;}
-  .id-student-photo{
-    width:122px;height:150px;border-radius:12px;
-    border:2.5px solid #0b3d91;overflow:hidden;
-    background:#e2e8f0;
-    box-shadow:0 4px 10px rgba(11,61,145,.2);
-    display:flex;align-items:center;justify-content:center;
-    color:#64748b;font-size:10px;font-weight:700;
-  }
-  .id-student-photo img{width:100%;height:100%;object-fit:cover;}
-  .id-number-badge{
-    margin-top:9px;background:#0b3d91;color:#fde047;
-    font-size:10.5px;font-weight:800;text-align:center;
-    padding:5px 6px;border-radius:8px;letter-spacing:.4px;
-    box-shadow:0 3px 0 #061d4a;
-  }
-  .id-address-block{margin-top:12px;}
-  .id-label{
-    font-size:7.5px;font-weight:800;color:#64748b;
-    text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;
-  }
-  .id-address-val{
-    font-size:10.5px;font-weight:700;color:#0f172a;line-height:1.3;
-    word-break:break-word;
-  }
-
-  .id-right-col{flex:1;min-width:0;display:flex;flex-direction:column;}
-  .id-student-name{
-    font-size:17px;font-weight:900;color:#0b3d91;
-    text-transform:uppercase;line-height:1.12;letter-spacing:.3px;
-    word-break:break-word;
-  }
-  .id-course{
-    font-size:11px;font-weight:800;color:#16803c;
-    text-transform:uppercase;margin-top:2px;letter-spacing:.3px;
-  }
-  .id-divider{
-    height:1.5px;background:linear-gradient(90deg,#0b3d91,#16803c,#cbd5e1);
-    margin:7px 0 8px;border-radius:2px;
-  }
-  .id-field{margin-bottom:7px;}
-  .id-field .id-val{
-    font-size:11px;font-weight:700;color:#0f172a;line-height:1.25;
-    word-break:break-word;
-  }
-
-  .id-front-footer{
-    background:#0b3d91;color:#fff;
-    padding:9px 13px 10px 13px;
-    display:flex;justify-content:space-between;align-items:flex-end;gap:8px;
-    border-top:2px solid #fde047;
-  }
-  .id-front-footer .ff-left{flex:1;}
-  .id-front-footer .ff-title{
-    font-size:9.5px;font-weight:900;letter-spacing:.4px;color:#ffffff;
-    text-transform:uppercase;
-  }
-  .id-front-footer .ff-sub{
-    font-size:7.5px;font-weight:500;color:#bfdbfe;margin-top:2px;line-height:1.25;
-  }
-  .id-front-footer .ff-sign{text-align:right;flex-shrink:0;}
-  .id-front-footer .ff-sign .sig-line{
-    width:82px;border-top:1.5px solid #fde047;margin-bottom:2px;
-  }
-  .id-front-footer .ff-sign .sig-text{
-    font-size:7.5px;font-weight:700;color:#fde047;
-  }
-
-  /* BACK CARD */
-  .id-back-header{
-    background:linear-gradient(135deg,#0b3d91 0%,#164e9f 60%,#0f6b56 100%);
-    padding:10px 14px;
-    display:flex;align-items:center;gap:12px;
-    color:#fff;
-  }
-  .id-back-header .id-logo{
-    width:46px;height:46px;border-radius:50%;
-    background:#fff;border:2px solid #fde047;
-    overflow:hidden;flex-shrink:0;
-    display:flex;align-items:center;justify-content:center;
-  }
-  .id-back-header .id-logo img{width:100%;height:100%;object-fit:contain;}
-  .id-back-header .b-title{flex:1;}
-  .id-back-header .b-title .t1{
-    font-size:13px;font-weight:900;color:#fff;text-transform:uppercase;line-height:1.15;
-  }
-  .id-back-header .b-title .t2{
-    font-size:12px;font-weight:900;color:#fde047;text-transform:uppercase;line-height:1.15;
-  }
-
-  .id-back-body{
-    flex:1;padding:12px 14px 8px 14px;display:flex;flex-direction:column;
-    overflow:hidden;
-  }
-  .id-sec-title{
-    font-size:11px;font-weight:900;color:#0b3d91;
-    text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;
-  }
-  .id-about-text{
-    font-size:9.5px;font-weight:500;color:#1e293b;line-height:1.4;
-    margin-bottom:4px;
-  }
-  .id-admin-highlight{
-    font-size:9.5px;font-weight:800;color:#16803c;margin-bottom:9px;
-  }
-  .id-courses-box{
-    background:linear-gradient(135deg,#eff6ff,#e0f2fe);
-    border:1.5px solid #93c5fd;border-radius:10px;
-    padding:8px 11px;margin-bottom:10px;
-  }
-  .id-courses-box .id-sec-title{margin-bottom:4px;font-size:10.5px;}
-  .id-courses-list{
-    margin:0;padding-left:14px;
-    font-size:9px;font-weight:600;color:#1e293b;line-height:1.55;
-  }
-  .id-rules-list{
-    margin:0;padding-left:15px;
-    font-size:8.8px;font-weight:500;color:#1e293b;line-height:1.5;
-  }
-  .id-back-bottom{
-    margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;
-    padding-top:6px;
-  }
-  .id-back-bottom .b-sign-left .s1{
-    font-size:10.5px;font-weight:900;color:#0b3d91;
-  }
-  .id-back-bottom .b-sign-left .s2{
-    font-size:8.5px;font-weight:600;color:#64748b;margin-top:1px;
-  }
-  .id-back-admin-pic{
-    width:52px;height:52px;border-radius:50%;
-    border:2.5px solid #f59e0b;overflow:hidden;
-    box-shadow:0 3px 8px rgba(0,0,0,.2);background:#fff;
-    flex-shrink:0;
-  }
-  .id-back-admin-pic img{width:100%;height:100%;object-fit:cover;}
-
-  .id-back-footer-strip{
-    background:linear-gradient(90deg,#0b3d91,#0f6b56);
-    color:#fde047;font-size:7.5px;font-weight:800;
-    text-align:center;padding:5px 6px;letter-spacing:.3px;
-    text-transform:uppercase;
-    border-top:1.5px solid #fde047;
-  }
-
-  /* ---------- TOAST ---------- */
-  .toast{
-    position:fixed;bottom:24px;left:50%;
-    transform:translateX(-50%) translateY(80px);
-    background:linear-gradient(135deg,#0f172a,#1e293b);
-    color:#fff;padding:13px 26px;border-radius:12px;
-    font-size:13.5px;font-weight:600;opacity:0;
-    transition:.35s cubic-bezier(.16,1,.3,1);
-    z-index:200;pointer-events:none;max-width:90%;text-align:center;
-  }
-  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-  .hidden{display:none !important;}
-
-  @media(max-width:720px){
-    .hero-tech-visual{width:110px;height:110px;}
-    .header-text h1{font-size:17px;}
-  }
-  @media(max-width:650px){
-    body{padding:12px;}
-    .card{padding:18px;}
-    .header-banner{flex-direction:column;text-align:center;padding:20px 14px;}
-    .header-text h1{font-size:16px;}
-    .center-name-banner .cn-name{font-size:14px;}
-    .admin-login-btn{top:10px;right:10px;font-size:11px;padding:5px 11px;}
-    .photo-box{justify-content:center;text-align:center;}
-    .admin-header-bar{flex-direction:column;align-items:flex-start;}
-    .id-card-wrap{width:100%;max-width:350px;height:auto;aspect-ratio:360/570;}
-  }
-
-  @media print{
-    body *{visibility:hidden !important;}
-    #idCardModal, #idCardModal *{visibility:visible !important;}
-    #idCardModal{position:absolute;left:0;top:0;width:100%;background:#fff !important;padding:0 !important;display:block !important;}
-    #idCardModal .modal-box{box-shadow:none !important;max-width:100% !important;padding:0 !important;background:#fff !important;}
-    .idcard-toolbar{display:none !important;}
-    .idcard-grid{gap:10px;display:flex;flex-wrap:wrap;justify-content:center;}
-    .id-card-wrap{box-shadow:none !important;border:1px solid #ccc;}
-  }
-</style>
+        /* ADVANCED 3D BUTTONS */
+        .btn{border:none;border-radius:12px;padding:12px 24px;font-size:14px;font-weight:800;cursor:pointer;transition:all .2s cubic-bezier(0.34, 1.56, 0.64, 1);font-family:inherit;display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;}
+        .btn:active{transform:translateY(3px) scale(0.98);box-shadow:none !important;}
+        .btn:disabled{opacity:.6;cursor:not-allowed;}
+        
+        /* Supercharged 3D Submit Button */
+        #submitBtn{
+            background:linear-gradient(135deg, #0b3d91 0%, #164e9f 40%, #06b6d4 100%);
+            color:#fff;
+            padding:18px 36px;
+            font-size:18px;
+            text-transform:uppercase;
+            letter-spacing:1px;
+            border-radius:16px;
+            box-shadow: 0 6px 0 #051a3d, 0 12px 25px rgba(11,61,145,.5), inset 0 2px 0 rgba(255,255,255,0.4);
+            border:none;
+            width:100%;
+            max-width:400px;
+            transition:all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        #submitBtn:hover:not(:disabled){
+            transform:translateY(-5px) scale(1.02);
+            box-shadow: 0 11px 0 #051a3d, 0 20px 40px rgba(6,182,212,.6), inset 0 2px 0 rgba(255,255,255,0.6);
+            filter:brightness(1.1);
+        }
+        #submitBtn::after{content:"";position:absolute;top:0;left:-100%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);animation:btnShimmer 3s infinite;}
+        @keyframes btnShimmer{0%{left:-100%;} 60%{left:200%;} 100%{left:200%;}}
+        
+        .actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px;justify-content:center;}
+        .btn-primary{background:linear-gradient(135deg,#0b3d91 0%,#164e9f 50%,#06b6d4 100%);color:#fff;box-shadow:0 6px 0 #072a66, 0 10px 20px rgba(11,61,145,.35);}
+        .btn-success{background:linear-gradient(180deg,#1fa34a,#16803c 70%,#0f6b30);color:#fff;box-shadow:0 6px 0 #0f6b30, 0 10px 20px rgba(22,128,60,.32);}
+        .btn-danger{background:linear-gradient(180deg,#f87171,#dc2626 70%,#991b1b);color:#fff;box-shadow:0 6px 0 #991b1b, 0 10px 20px rgba(220,38,38,.30);}
+        .btn-light{background:linear-gradient(180deg,#f1f5f9,#e2e8f0);color:#334155;border:1px solid #cbd5e1;box-shadow:0 4px 0 #cbd5e1, 0 6px 12px rgba(15,23,42,.10);}
+        .btn-light:hover:not(:disabled){background:linear-gradient(180deg,#fff,#e2e8f0);transform:translateY(-2px);}
+        .btn-home{background:linear-gradient(180deg,#ffffff,#f0fdf4);color:var(--green);border:1.5px solid var(--green);font-weight:700;box-shadow:0 4px 0 #15803d, 0 8px 16px rgba(22,128,60,.20);}
+        .btn-home:hover:not(:disabled){background:linear-gradient(180deg,#f0fdf4,#dcfce7);transform:translateY(-2px);}
+        .btn-gold{background:linear-gradient(180deg,#fde047,#eab308 70%,#a16207);color:#3f2d00;font-weight:800;box-shadow:0 5px 0 #a16207, 0 10px 20px rgba(234,179,8,.32);}
+        .btn-gold:hover:not(:disabled){filter:brightness(1.05);transform:translateY(-2px);}
+        
+        /* ADMIN DASHBOARD & TABLES */
+        .admin-header-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;padding:22px;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-light) 50%,#0891b2 100%);color:#fff;border-radius:20px;box-shadow:0 10px 0 #061d4a, 0 20px 40px rgba(11,61,145,.40);position:relative;overflow:hidden;}
+        .admin-header-bar::before{content:"01010 11001 01100 10010 10101 01110";position:absolute;inset:0;font-family:'Courier New',monospace;font-size:12px;color:rgba(255,255,255,.10);letter-spacing:2px;padding:6px;animation:binaryScroll 15s linear infinite;pointer-events:none;}
+        .admin-header-bar h2{margin:0;font-size:22px;font-weight:800;display:flex;align-items:center;gap:10px;text-shadow:0 2px 4px rgba(0,0,0,.25);position:relative;z-index:1;}
+        .admin-tools{display:flex;gap:8px;flex-wrap:wrap;z-index:1;position:relative;}
+        
+        .stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:16px;margin-bottom:24px;}
+        .stat-card{background:linear-gradient(135deg,#ffffff 0%,#fbfdff 100%);border-radius:20px;padding:22px;box-shadow:var(--shadow-3d);border-left:6px solid var(--navy);transition:transform .3s cubic-bezier(.16,1,.3,1);}
+        .stat-card:hover{transform:translateY(-5px);}
+        .stat-card.green{border-left-color:var(--green);}
+        .stat-card.amber{border-left-color:var(--amber);}
+        .stat-card.purple{border-left-color:var(--purple);}
+        .stat-label{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:8px;}
+        .stat-value{font-size:28px;font-weight:900;color:var(--navy);line-height:1;}
+        .stat-card.green .stat-value{color:var(--green);}
+        .stat-card.amber .stat-value{color:var(--amber);}
+        .stat-card.purple .stat-value{color:var(--purple);}
+        
+        .cloud-status{border-radius:16px;padding:16px 20px;margin-bottom:20px;font-size:14px;font-weight:500;display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;box-shadow:var(--shadow-sm);}
+        .cloud-status.ok{background:linear-gradient(135deg,#dcfce7,#bbf7d0);color:#166534;border:1px solid #86efac;}
+        .cloud-status.warn{background:linear-gradient(135deg,#fef3c7,#fde68a);color:#92400e;border:1px solid #fcd34d;}
+        
+        .toolbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:20px;}
+        .toolbar input{flex:1;min-width:250px;padding:12px 18px;border:1.5px solid var(--border);border-radius:12px;font-size:14px;font-family:inherit;background:#f8fafc;outline:none;}
+        .toolbar input:focus{border-color:#06b6d4;background:#fff;box-shadow:0 0 0 4px rgba(6,182,212,.20);}
+        .count{font-size:14px;color:#475569;font-weight:700;white-space:nowrap;}
+        
+        .table-wrap{overflow-x:auto;border-radius:18px;border:1px solid var(--border-light);background:#fff;box-shadow:var(--shadow-md);}
+        table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:1050px;}
+        thead th{background:linear-gradient(180deg,var(--navy-light),var(--navy));color:#fff;padding:16px 14px;text-align:left;font-weight:700;white-space:nowrap;position:sticky;top:0;font-size:13px;}
+        tbody td{padding:14px 14px;border-bottom:1px solid #eef2f7;vertical-align:middle;}
+        tbody tr:nth-child(even){background:#f8fafc;}
+        tbody tr:hover{background:#eff6ff;}
+        td img{width:46px;height:58px;object-fit:cover;border-radius:10px;border:2px solid var(--border);box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+        .empty{text-align:center;padding:48px;color:#94a3b8;font-size:15px;font-weight:500;}
+        
+        .mini-btn{border:none;border-radius:8px;padding:8px 12px;font-size:12px;cursor:pointer;font-weight:700;margin:3px;font-family:inherit;transition:.15s;box-shadow:0 2px 0 rgba(0,0,0,.15), 0 4px 8px rgba(15,23,42,.12);display:inline-block;}
+        .mini-btn:hover{transform:translateY(-2px);box-shadow:0 4px 6px rgba(0,0,0,0.2);}
+        .mini-id{background:linear-gradient(180deg,#60a5fa,#2563eb);color:#fff;}
+        .mini-edit{background:linear-gradient(180deg,#fbbf24,#f59e0b);color:#fff;}
+        .mini-del{background:linear-gradient(180deg,#f87171,#ef4444);color:#fff;}
+        
+        /* MODALS */
+        .modal-overlay{position:fixed;inset:0;background:rgba(15,23,42,.7);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:100;padding:16px;}
+        .modal-overlay.show{display:flex;}
+        .modal-box{background:#fff;border-radius:24px;max-width:680px;width:100%;max-height:92vh;overflow-y:auto;padding:32px;box-shadow:0 30px 60px rgba(0,0,0,.35);animation:slideUp .35s cubic-bezier(.16,1,.3,1);}
+        @keyframes slideUp{from{opacity:0;transform:translateY(28px) scale(.96);}to{opacity:1;transform:translateY(0) scale(1);}}
+        .modal-box h3{margin:0 0 22px;color:var(--navy);font-size:22px;font-weight:800;display:flex;align-items:center;gap:10px;}
+        
+        /* ID CARD GENERATOR STYLES */
+        #idCardModal .modal-box{max-width:1120px;background:linear-gradient(135deg,#eef4fb,#e6f4ea);padding:24px;}
+        .idcard-toolbar{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:22px;padding:16px 20px;background:#fff;border-radius:18px;box-shadow:var(--shadow-md);}
+        .idcard-toolbar h3{margin:0;font-size:18px;color:var(--navy);}
+        .idcard-toolbar .tool-btns{display:flex;gap:10px;flex-wrap:wrap;}
+        .idcard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(350px,1fr));gap:24px;justify-items:center;align-items:start;}
+        
+        .id-card-wrap{width:360px;height:570px;max-width:100%;background:#0b3d91;padding:12px;border-radius:24px;box-shadow:0 20px 45px rgba(11,61,145,.4), 0 8px 16px rgba(0,0,0,.25);position:relative;font-family:'Inter',Arial,sans-serif;}
+        .id-card-inner{width:100%;height:100%;background:linear-gradient(180deg,#ffffff 0%,#f0fdf4 100%);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;position:relative;}
+        
+        /* FRONT CARD */
+        .id-front-header{background:linear-gradient(135deg,#0b3d91 0%,#164e9f 45%,#0f6b56 100%);padding:14px;display:flex;align-items:center;gap:12px;color:#fff;border-bottom:3px solid #fde047;}
+        .id-front-header .id-logo{width:64px;height:64px;border-radius:50%;background:#fff;border:2.5px solid #fde047;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.3);}
+        .id-front-header .id-logo img{width:100%;height:100%;object-fit:contain;}
+        .id-front-header .id-title{flex:1;text-align:center;}
+        .id-front-header .id-title .t1{font-size:15px;font-weight:900;letter-spacing:.4px;color:#ffffff;text-transform:uppercase;line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.4);}
+        .id-front-header .id-title .t2{font-size:14px;font-weight:900;letter-spacing:1px;color:#fde047;text-transform:uppercase;line-height:1.2;margin-top:2px;}
+        .id-front-header .id-title .t3{font-size:8.5px;font-weight:600;color:#dbeafe;margin-top:2px;}
+        .id-front-header .id-title .t4{font-size:8.5px;font-weight:800;color:#86efac;margin-top:1px;}
+        
+        .id-front-body{flex:1;display:flex;gap:14px;padding:16px 14px 12px 14px;}
+        .id-left-col{width:126px;flex-shrink:0;display:flex;flex-direction:column;}
+        .id-student-photo{width:126px;height:156px;border-radius:14px;border:2.5px solid #0b3d91;overflow:hidden;background:#e2e8f0;box-shadow:0 6px 14px rgba(11,61,145,.25);display:flex;align-items:center;justify-content:center;color:#64748b;font-size:11px;font-weight:700;}
+        .id-student-photo img{width:100%;height:100%;object-fit:cover;}
+        .id-number-badge{margin-top:10px;background:#0b3d91;color:#fde047;font-size:11px;font-weight:800;text-align:center;padding:6px 8px;border-radius:9px;letter-spacing:.5px;box-shadow:0 4px 0 #061d4a;}
+        .id-address-block{margin-top:14px;}
+        .id-label{font-size:8px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px;}
+        .id-address-val{font-size:11px;font-weight:700;color:#0f172a;line-height:1.35;word-break:break-word;}
+        
+        .id-right-col{flex:1;min-width:0;display:flex;flex-direction:column;}
+        .id-student-name{font-size:18px;font-weight:900;color:#0b3d91;text-transform:uppercase;line-height:1.15;letter-spacing:.3px;word-break:break-word;}
+        .id-course{font-size:11.5px;font-weight:800;color:#16803c;text-transform:uppercase;margin-top:4px;letter-spacing:.3px;}
+        .id-divider{height:2px;background:linear-gradient(90deg,#0b3d91,#16803c,#cbd5e1);margin:10px 0;border-radius:2px;}
+        .id-field{margin-bottom:8px;}
+        .id-field .id-val{font-size:11.5px;font-weight:700;color:#0f172a;line-height:1.3;word-break:break-word;}
+        
+        .id-front-footer{background:#0b3d91;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px;border-top:2px solid #fde047;}
+        .id-front-footer .ff-left{flex:1;}
+        .id-front-footer .ff-title{font-size:10px;font-weight:900;letter-spacing:.5px;color:#ffffff;text-transform:uppercase;}
+        .id-front-footer .ff-sub{font-size:8px;font-weight:500;color:#bfdbfe;margin-top:3px;line-height:1.3;}
+        .id-front-footer .ff-sign{text-align:right;flex-shrink:0;}
+        .id-front-footer .ff-sign .sig-line{width:86px;border-top:1.5px solid #fde047;margin-bottom:4px;}
+        .id-front-footer .ff-sign .sig-text{font-size:8px;font-weight:700;color:#fde047;}
+        
+        /* BACK CARD */
+        .id-back-header{background:linear-gradient(135deg,#0b3d91 0%,#164e9f 60%,#0f6b56 100%);padding:14px;display:flex;align-items:center;gap:14px;color:#fff;}
+        .id-back-header .id-logo{width:52px;height:52px;border-radius:50%;background:#fff;border:2px solid #fde047;overflow:hidden;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+        .id-back-header .id-logo img{width:100%;height:100%;object-fit:contain;}
+        .id-back-header .b-title{flex:1;}
+        .id-back-header .b-title .t1{font-size:14px;font-weight:900;color:#fff;text-transform:uppercase;line-height:1.2;}
+        .id-back-header .b-title .t2{font-size:12.5px;font-weight:900;color:#fde047;text-transform:uppercase;line-height:1.2;}
+        
+        .id-back-body{flex:1;padding:16px 16px 12px 16px;display:flex;flex-direction:column;overflow:hidden;}
+        .id-sec-title{font-size:11.5px;font-weight:900;color:#0b3d91;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px;}
+        .id-about-text{font-size:10px;font-weight:500;color:#1e293b;line-height:1.45;margin-bottom:8px;}
+        .id-admin-highlight{font-size:10px;font-weight:800;color:#16803c;margin-bottom:12px;background:#e8f5e9;padding:4px 8px;border-radius:6px;width:fit-content;}
+        .id-courses-box{background:linear-gradient(135deg,#eff6ff,#e0f2fe);border:1.5px solid #93c5fd;border-radius:12px;padding:10px 14px;margin-bottom:14px;}
+        .id-courses-box .id-sec-title{margin-bottom:6px;font-size:11px;}
+        .id-courses-list{margin:0;padding-left:16px;font-size:9.5px;font-weight:600;color:#1e293b;line-height:1.6;}
+        .id-rules-list{margin:0;padding-left:16px;font-size:9.5px;font-weight:500;color:#1e293b;line-height:1.5;}
+        .id-back-bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;padding-top:10px;}
+        .id-back-bottom .b-sign-left .s1{font-size:11px;font-weight:900;color:#0b3d91;}
+        .id-back-bottom .b-sign-left .s2{font-size:9px;font-weight:600;color:#64748b;margin-top:2px;}
+        .id-back-admin-pic{width:56px;height:56px;border-radius:50%;border:2.5px solid #f59e0b;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,0.25);background:#fff;flex-shrink:0;}
+        .id-back-admin-pic img{width:100%;height:100%;object-fit:cover;}
+        .id-back-footer-strip{background:linear-gradient(90deg,#0b3d91,#0f6b56);color:#fde047;font-size:8px;font-weight:800;text-align:center;padding:8px;letter-spacing:.4px;text-transform:uppercase;border-top:1.5px solid #fde047;}
+        
+        /* TOAST */
+        .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:linear-gradient(135deg,#0f172a,#1e293b);color:#fff;padding:14px 28px;border-radius:16px;font-size:14px;font-weight:600;opacity:0;transition:.35s cubic-bezier(.16,1,.3,1);z-index:200;pointer-events:none;max-width:92%;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,0.3);}
+        .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+        .hidden{display:none !important;}
+        
+        @media(max-width:720px){.hero-tech-visual{width:110px;height:110px;} .header-text h1{font-size:17px;}}
+        @media(max-width:650px){
+            body{padding:12px;} .card{padding:20px;} .header-banner{flex-direction:column;text-align:center;padding:20px 14px;}
+            .header-text h1{font-size:16px;} .center-name-banner .cn-name{font-size:14px;}
+            .admin-login-btn{top:10px;right:10px;font-size:11px;padding:5px 11px;}
+            .photo-box{justify-content:center;text-align:center;} .admin-header-bar{flex-direction:column;align-items:flex-start;}
+            .id-card-wrap{width:100%;max-width:350px;height:auto;aspect-ratio:360/570;}
+        }
+        @media print{
+            body *{visibility:hidden !important;}
+            #idCardModal, #idCardModal *{visibility:visible !important;}
+            #idCardModal{position:absolute;left:0;top:0;width:100%;background:#fff !important;padding:0 !important;display:block !important;}
+            #idCardModal .modal-box{box-shadow:none !important;max-width:100% !important;padding:0 !important;background:#fff !important;}
+            .idcard-toolbar{display:none !important;}
+            .idcard-grid{gap:10px;display:flex;flex-wrap:wrap;justify-content:center;}
+            .id-card-wrap{box-shadow:none !important;border:1px solid #ccc;}
+        }
+    </style>
 </head>
 <body>
 
 <div class="container">
-
-  <!-- HEADER -->
-  <div class="header-banner">
-    <button type="button" class="admin-login-btn" id="openAdminLoginBtn">🔒 Admin Portal</button>
-    <div class="logo-wrap">
-      <div class="logo-box">
-        <img id="centerLogo" src="logo.png" alt="AL CHEMIST Logo"
-             onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><circle cx=%2260%22 cy=%2260%22 r=%2256%22 fill=%22%230b3d91%22/><circle cx=%2260%22 cy=%2260%22 r=%2248%22 fill=%22%23ffffff%22 stroke=%22%2316803c%22 stroke-width=%224%22/><text x=%2260%22 y=%2256%22 font-size=%2214%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%230b3d91%22 font-family=%22Arial%22>AL</text><text x=%2260%22 y=%2272%22 font-size=%2210%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%2316803c%22 font-family=%22Arial%22>CHEMIST</text><text x=%2260%22 y=%2284%22 font-size=%227%22 text-anchor=%22middle%22 fill=%22%230b3d91%22 font-family=%22Arial%22>COMPUTER CENTER</text></svg>';">
-      </div>
+    <!-- HEADER -->
+    <div class="header-banner">
+        <button type="button" class="admin-login-btn" id="openAdminLoginBtn">🔒 Admin Portal</button>
+        <div class="logo-wrap">
+            <div class="logo-box">
+                <img id="centerLogo" src="logo.png" alt="AL CHEMIST Logo" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><circle cx=%2260%22 cy=%2260%22 r=%2256%22 fill=%22%230b3d91%22/><circle cx=%2260%22 cy=%2260%22 r=%2248%22 fill=%22%23ffffff%22 stroke=%22%2316803c%22 stroke-width=%224%22/><text x=%2260%22 y=%2256%22 font-size=%2214%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%230b3d91%22 font-family=%22Arial%22>AL</text><text x=%2260%22 y=%2272%22 font-size=%2210%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%2316803c%22 font-family=%22Arial%22>CHEMIST</text><text x=%2260%22 y=%2284%22 font-size=%227%22 text-anchor=%22middle%22 fill=%22%230b3d91%22 font-family=%22Arial%22>COMPUTER CENTER</text></svg>';">
+            </div>
+        </div>
+        
+        <!-- HERO COMPUTER / AI HIGH-RES ANIMATED VISUAL -->
+        <div class="hero-tech-visual" aria-hidden="true">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="gMonitor" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#0b3d91"/>
+                        <stop offset="50%" stop-color="#06b6d4"/>
+                        <stop offset="100%" stop-color="#22c55e"/>
+                    </linearGradient>
+                    <linearGradient id="gScreen" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#0ea5e9"/>
+                        <stop offset="100%" stop-color="#0b3d91"/>
+                    </linearGradient>
+                    <radialGradient id="gGlow" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#06b6d4" stop-opacity=".6"/>
+                        <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+                    </radialGradient>
+                </defs>
+                <circle cx="100" cy="100" r="92" fill="url(#gGlow)"/>
+                <rect x="30" y="55" width="140" height="92" rx="10" fill="#0b3d91" stroke="url(#gMonitor)" stroke-width="4"/>
+                <rect x="40" y="65" width="120" height="72" rx="6" fill="url(#gScreen)" class="screen-glow"/>
+                <g class="ai-pulse" transform="translate(100,101)">
+                    <rect x="-24" y="-18" width="48" height="36" rx="6" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
+                    <text x="0" y="6" text-anchor="middle" font-family="Orbitron,Arial" font-weight="900" font-size="15" fill="#22c55e">AI</text>
+                    <line x1="-24" y1="-8" x2="-34" y2="-8" stroke="#22c55e" stroke-width="2"/>
+                    <line x1="-24" y1="0" x2="-34" y2="0" stroke="#22c55e" stroke-width="2"/>
+                    <line x1="-24" y1="8" x2="-34" y2="8" stroke="#22c55e" stroke-width="2"/>
+                    <line x1="24" y1="-8" x2="34" y2="-8" stroke="#22c55e" stroke-width="2"/>
+                    <line x1="24" y1="0" x2="34" y2="0" stroke="#22c55e" stroke-width="2"/>
+                    <line x1="24" y1="8" x2="34" y2="8" stroke="#22c55e" stroke-width="2"/>
+                    <line x1="-10" y1="-18" x2="-10" y2="-28" stroke="#22c55e" stroke-width="2"/>
+                    <line x1="0" y1="-18" x2="0" y2="-28" stroke="#22c55e" stroke-width="2"/>
+                    <line x1="10" y1="-18" x2="10" y2="-28" stroke="#22c55e" stroke-width="2"/>
+                    <line x1="-10" y1="18" x2="-10" y2="28" stroke="#22c55e" stroke-width="2"/>
+                    <line x1="0" y1="18" x2="0" y2="28" stroke="#22c55e" stroke-width="2"/>
+                    <line x1="10" y1="18" x2="10" y2="28" stroke="#22c55e" stroke-width="2"/>
+                </g>
+                <rect x="88" y="147" width="24" height="12" fill="#0b3d91"/>
+                <rect x="65" y="159" width="70" height="9" rx="4" fill="#0b3d91" stroke="url(#gMonitor)" stroke-width="2"/>
+                <text x="20" y="45" font-family="Courier New,monospace" font-size="11" font-weight="700" fill="#06b6d4">&lt;/&gt;</text>
+                <text x="150" y="50" font-family="Courier New,monospace" font-size="11" font-weight="700" fill="#22c55e">{ }</text>
+                <text x="155" y="180" font-family="Courier New,monospace" font-size="11" font-weight="700" fill="#f59e0b">01</text>
+                <text x="18" y="175" font-family="Courier New,monospace" font-size="11" font-weight="700" fill="#ec4899">AI</text>
+            </svg>
+        </div>
+        
+        <div class="header-text">
+            <h1>AL CHEMIST COMPUTER CENTER <span class="kotlalu-gold">KOT LALU</span></h1>
+            <div class="affiliate-line">✨ Affiliate with Beta Tech Wing 3, Kot Lalu</div>
+            <br>
+            <div class="admin-line">
+                <img id="adminAvatar" class="admin-avatar" src="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22><circle cx=%2220%22 cy=%2220%22 r=%2220%22 fill=%22%23fde047%22/><circle cx=%2220%22 cy=%2216%22 r=%227%22 fill=%22%230b3d91%22/><path d=%22M6 36c2-8 10-12 14-12s12 4 14 12%22 fill=%22%230b3d91%22/></svg>" alt="Admin"> Administrator: <span>Mr. Safdar Ali Jappa</span>
+            </div>
+        </div>
     </div>
 
-    <!-- HERO COMPUTER / AI HIGH-RES ANIMATED VISUAL -->
-    <div class="hero-tech-visual" aria-hidden="true">
-      <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="gMonitor" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#0b3d91"/>
-            <stop offset="50%" stop-color="#06b6d4"/>
-            <stop offset="100%" stop-color="#22c55e"/>
-          </linearGradient>
-          <linearGradient id="gScreen" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#0ea5e9"/>
-            <stop offset="100%" stop-color="#0b3d91"/>
-          </linearGradient>
-          <radialGradient id="gGlow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#06b6d4" stop-opacity=".6"/>
-            <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
+    <!-- STUDENT VIEW -->
+    <div id="studentView">
+        <div class="card">
+            <div class="center-name-banner">
+                <div class="cn-label">🏫 Registered Center</div>
+                <div class="cn-name">AL CHEMIST COMPUTER CENTER <span>KOT LALU</span></div>
+            </div>
+            
+            <div class="section-header">
+                <h2 class="section-title">📝 Student Registration / ID Card Form</h2>
+                <p class="section-subtitle">Fill all required details for your Academy ID Card</p>
+            </div>
+            
+            <form id="dataForm" autocomplete="off">
+                <div class="grid">
+                    <div class="field">
+                        <label><i class="fa-solid fa-user"></i> Student Name <span class="req">*</span></label>
+                        <input type="text" id="name" placeholder="Enter student's full name" required>
+                    </div>
+                    <div class="field">
+                        <label><i class="fa-solid fa-user-tie"></i> Father's Name <span class="req">*</span></label>
+                        <input type="text" id="father" placeholder="Enter father's full name" required>
+                    </div>
+                    <div class="field">
+                        <label><i class="fa-solid fa-users-rectangle"></i> Caste / Tribe</label>
+                        <input type="text" id="caste" placeholder="Enter caste or tribe">
+                    </div>
+                    <div class="field">
+                        <label><i class="fa-solid fa-venus-mars"></i> Gender</label>
+                        <select id="gender">
+                            <option value="">-- Select Gender --</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label><i class="fa-solid fa-calendar-days"></i> Date of Birth</label>
+                        <input type="date" id="dob">
+                    </div>
+                    <div class="field">
+                        <label><i class="fa-solid fa-id-card"></i> CNIC Number</label>
+                        <input type="text" id="cnic" placeholder="e.g. 45201-123456-7">
+                    </div>
+                    <div class="field">
+                        <label><i class="fa-solid fa-file-invoice"></i> B-Form Number</label>
+                        <input type="text" id="bform" placeholder="e.g. 45201-123456-7">
+                    </div>
+                    <div class="field">
+                        <label><i class="fa-solid fa-phone"></i> Contact Number</label>
+                        <input type="text" id="contact" placeholder="e.g. 03001234567">
+                    </div>
+                    <div class="field">
+                        <label><i class="fa-solid fa-graduation-cap"></i> Course / Class</label>
+                        <input type="text" id="cls" placeholder="e.g. DIT / CIT / Grade 3">
+                    </div>
+                    <div class="field full">
+                        <label><i class="fa-solid fa-location-dot"></i> Residential Address</label>
+                        <textarea id="address" placeholder="Enter complete residential address..."></textarea>
+                    </div>
+                </div>
 
-        <!-- outer glow -->
-        <circle cx="100" cy="100" r="92" fill="url(#gGlow)"/>
+                <div class="photo-box">
+                    <div class="photo-preview" id="photoPreview">No Photo</div>
+                    <div class="photo-tools">
+                        <label><i class="fa-solid fa-camera"></i> Student Photograph</label>
+                        <input type="file" id="photo" accept="image/*">
+                        <small>JPG or PNG — image will be automatically compressed for ID card use.</small>
+                        <div><button type="button" class="btn btn-light" id="removePhoto" style="padding:7px 14px;font-size:12px;"><i class="fa-solid fa-trash"></i> Remove Photo</button></div>
+                    </div>
+                </div>
 
-        <!-- Monitor frame -->
-        <rect x="30" y="55" width="140" height="92" rx="10" fill="#0b3d91" stroke="url(#gMonitor)" stroke-width="4"/>
-        <!-- Screen -->
-        <rect x="40" y="65" width="120" height="72" rx="6" fill="url(#gScreen)" class="screen-glow"/>
-        <!-- Screen content: AI chip + circuit -->
-        <g class="ai-pulse" transform="translate(100,101)">
-          <rect x="-24" y="-18" width="48" height="36" rx="6" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
-          <text x="0" y="6" text-anchor="middle" font-family="Orbitron,Arial" font-weight="900" font-size="15" fill="#22c55e">AI</text>
-          <!-- chip pins -->
-          <line x1="-24" y1="-8" x2="-34" y2="-8" stroke="#22c55e" stroke-width="2"/>
-          <line x1="-24" y1="0" x2="-34" y2="0" stroke="#22c55e" stroke-width="2"/>
-          <line x1="-24" y1="8" x2="-34" y2="8" stroke="#22c55e" stroke-width="2"/>
-          <line x1="24" y1="-8" x2="34" y2="-8" stroke="#22c55e" stroke-width="2"/>
-          <line x1="24" y1="0" x2="34" y2="0" stroke="#22c55e" stroke-width="2"/>
-          <line x1="24" y1="8" x2="34" y2="8" stroke="#22c55e" stroke-width="2"/>
-          <line x1="-10" y1="-18" x2="-10" y2="-28" stroke="#22c55e" stroke-width="2"/>
-          <line x1="0" y1="-18" x2="0" y2="-28" stroke="#22c55e" stroke-width="2"/>
-          <line x1="10" y1="-18" x2="10" y2="-28" stroke="#22c55e" stroke-width="2"/>
-          <line x1="-10" y1="18" x2="-10" y2="28" stroke="#22c55e" stroke-width="2"/>
-          <line x1="0" y1="18" x2="0" y2="28" stroke="#22c55e" stroke-width="2"/>
-          <line x1="10" y1="18" x2="10" y2="28" stroke="#22c55e" stroke-width="2"/>
-        </g>
-
-        <!-- Stand -->
-        <rect x="88" y="147" width="24" height="12" fill="#0b3d91"/>
-        <rect x="65" y="159" width="70" height="9" rx="4" fill="#0b3d91" stroke="url(#gMonitor)" stroke-width="2"/>
-
-        <!-- Floating code brackets -->
-        <text x="20" y="45" font-family="Courier New,monospace" font-size="11" font-weight="700" fill="#06b6d4">&lt;/&gt;</text>
-        <text x="150" y="50" font-family="Courier New,monospace" font-size="11" font-weight="700" fill="#22c55e">{ }</text>
-        <text x="155" y="180" font-family="Courier New,monospace" font-size="11" font-weight="700" fill="#f59e0b">01</text>
-        <text x="18" y="175" font-family="Courier New,monospace" font-size="11" font-weight="700" fill="#ec4899">AI</text>
-      </svg>
+                <div class="actions">
+                    <button type="submit" class="btn btn-primary" id="submitBtn"><i class="fa-solid fa-circle-check"></i> Submit Registration</button>
+                </div>
+            </form>
+        </div>
     </div>
 
-    <div class="header-text">
-      <h1>AL CHEMIST COMPUTER CENTER <span class="kotlalu-gold">KOT LALU</span></h1>
-      <div class="affiliate-line">✨ Affiliate with Beta Tech Wing 3, Kot Lalu</div>
-      <br>
-      <div class="admin-line">
-        <img id="adminAvatar" class="admin-avatar" src="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22><circle cx=%2220%22 cy=%2220%22 r=%2220%22 fill=%22%23fde047%22/><circle cx=%2220%22 cy=%2216%22 r=%227%22 fill=%22%230b3d91%22/><path d=%22M6 36c2-8 10-12 14-12s12 4 14 12%22 fill=%22%230b3d91%22/></svg>" alt="Admin">
-        Administrator: <span>Mr. Safdar Ali Jappa</span>
-      </div>
+    <!-- ADMIN VIEW -->
+    <div id="adminView" class="hidden">
+        <div class="admin-header-bar">
+            <h2><i class="fa-solid fa-clipboard-user"></i> Administrator Dashboard</h2>
+            <div class="admin-tools">
+                <button type="button" class="btn btn-home" id="backHomeBtn" style="padding:8px 14px;font-size:13px;"><i class="fa-solid fa-arrow-left"></i> Back to Home</button>
+                <button type="button" class="btn btn-success" id="exportBtn" style="padding:8px 14px;font-size:13px;"><i class="fa-solid fa-file-excel"></i> Export to Excel</button>
+                <button type="button" class="btn btn-gold" id="logoPickBtn" style="padding:8px 14px;font-size:13px;"><i class="fa-solid fa-image"></i> Change Logo</button>
+                <button type="button" class="btn btn-gold" id="adminPicBtn" style="padding:8px 14px;font-size:13px;"><i class="fa-solid fa-user-gear"></i> Admin Photo</button>
+                <button type="button" class="btn btn-danger" id="clearAllBtn" style="padding:8px 14px;font-size:13px;"><i class="fa-solid fa-trash-can"></i> Delete Local Data</button>
+                <button type="button" class="btn btn-primary" id="lockAdminBtn" style="padding:8px 14px;font-size:13px;background:#fff;color:#0b3d91;"><i class="fa-solid fa-lock"></i> Lock (Student Mode)</button>
+            </div>
+        </div>
+        
+        <input type="file" id="logoInput" accept="image/*" style="display:none;">
+        <input type="file" id="adminPicInput" accept="image/*" style="display:none;">
+        
+        <div class="cloud-status" id="cloudStatusBox">
+            <span id="cloudStatusText">Checking Google Sheets connection...</span>
+            <button type="button" class="btn btn-primary" id="refreshCloudBtn" style="padding:8px 16px;font-size:13px;"><i class="fa-solid fa-rotate"></i> Refresh from Cloud</button>
+        </div>
+
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="stat-label"><i class="fa-solid fa-users"></i> Total Students</div>
+                <div class="stat-value" id="statTotal">0</div>
+            </div>
+            <div class="stat-card green">
+                <div class="stat-label"><i class="fa-solid fa-mars"></i> Male Students</div>
+                <div class="stat-value" id="statMale">0</div>
+            </div>
+            <div class="stat-card amber">
+                <div class="stat-label"><i class="fa-solid fa-venus"></i> Female Students</div>
+                <div class="stat-value" id="statFemale">0</div>
+            </div>
+            <div class="stat-card purple">
+                <div class="stat-label"><i class="fa-solid fa-camera"></i> With Photograph</div>
+                <div class="stat-value" id="statPhoto">0</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="toolbar">
+                <input type="text" id="search" placeholder="🔍 Search by name, B-Form, contact, or class...">
+                <span class="count" id="count">Total Records: 0</span>
+            </div>
+            <div class="table-wrap">
+                <table id="dataTable">
+                    <thead>
+                        <tr>
+                            <th>#</th><th>Student Name</th><th>Father's Name</th><th>Caste</th>
+                            <th>Gender</th><th>Date of Birth</th><th>CNIC No</th><th>B-Form</th>
+                            <th>Contact</th><th>Class / Course</th><th>Address</th><th>Photo</th><th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbody">
+                        <tr><td colspan="13" class="empty">No records found.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
-  </div>
+</div>
 
-  <!-- STUDENT VIEW -->
-  <div id="studentView">
-    <div class="card">
-      <div class="center-name-banner">
-        <div class="cn-label">🏫 Registered Center</div>
-        <div class="cn-name">AL CHEMIST COMPUTER CENTER <span>KOT LALU</span></div>
-      </div>
+<!-- MODALS -->
+<div class="modal-overlay" id="loginModal">
+    <div class="modal-box" style="max-width:380px;">
+        <h3><i class="fa-solid fa-lock"></i> Administrator Login</h3>
+        <div class="field">
+            <label><i class="fa-solid fa-key"></i> Password / PIN</label>
+            <input type="password" id="adminPinInput" placeholder="Enter administrator password">
+        </div>
+        <div class="actions" style="justify-content:flex-start;margin-top:18px;">
+            <button type="button" class="btn btn-primary" id="loginSubmitBtn">Unlock Dashboard</button>
+            <button type="button" class="btn btn-light" id="loginCancelBtn">Cancel</button>
+        </div>
+    </div>
+</div>
 
-      <div class="section-header">
-        <h2 class="section-title">📝 Student Registration / ID Card Form</h2>
-        <p class="section-subtitle">Fill all required details for your Academy ID Card</p>
-      </div>
-      <form id="dataForm" autocomplete="off">
+<div class="modal-overlay" id="editModal">
+    <div class="modal-box">
+        <h3><i class="fa-solid fa-pen-to-square"></i> Edit Student Record</h3>
         <div class="grid">
-          <div class="field"><label>Student Name <span class="req">*</span></label><input type="text" id="name" placeholder="Enter student's full name" required></div>
-          <div class="field"><label>Father's Name <span class="req">*</span></label><input type="text" id="father" placeholder="Enter father's full name" required></div>
-          <div class="field"><label>Caste / Tribe</label><input type="text" id="caste" placeholder="Enter caste or tribe"></div>
-          <div class="field"><label>Gender</label><select id="gender"><option value="">-- Select Gender --</option><option value="Male">Male</option><option value="Female">Female</option></select></div>
-          <div class="field"><label>Date of Birth</label><input type="date" id="dob"></div>
-          <div class="field"><label>CNIC Number</label><input type="text" id="cnic" placeholder="e.g. 45201-123456-7"></div>
-          <div class="field"><label>B-Form Number</label><input type="text" id="bform" placeholder="e.g. 45201-123456-7"></div>
-          <div class="field"><label>Contact Number</label><input type="text" id="contact" placeholder="e.g. 03001234567"></div>
-          <div class="field"><label>Course / Class</label><input type="text" id="cls" placeholder="e.g. DIT / CIT / Grade 3"></div>
-          <div class="field full"><label>Residential Address</label><textarea id="address" placeholder="Enter complete residential address..."></textarea></div>
+            <div class="field"><label><i class="fa-solid fa-user"></i> Student Name <span class="req">*</span></label><input type="text" id="edit_name"></div>
+            <div class="field"><label><i class="fa-solid fa-user-tie"></i> Father's Name <span class="req">*</span></label><input type="text" id="edit_father"></div>
+            <div class="field"><label><i class="fa-solid fa-users-rectangle"></i> Caste / Tribe</label><input type="text" id="edit_caste"></div>
+            <div class="field"><label><i class="fa-solid fa-venus-mars"></i> Gender</label><select id="edit_gender"><option value="">-- Select --</option><option value="Male">Male</option><option value="Female">Female</option></select></div>
+            <div class="field"><label><i class="fa-solid fa-calendar-days"></i> Date of Birth</label><input type="date" id="edit_dob"></div>
+            <div class="field"><label><i class="fa-solid fa-id-card"></i> CNIC Number</label><input type="text" id="edit_cnic"></div>
+            <div class="field"><label><i class="fa-solid fa-file-invoice"></i> B-Form Number</label><input type="text" id="edit_bform"></div>
+            <div class="field"><label><i class="fa-solid fa-phone"></i> Contact Number</label><input type="text" id="edit_contact"></div>
+            <div class="field"><label><i class="fa-solid fa-graduation-cap"></i> Class / Course</label><input type="text" id="edit_cls"></div>
+            <div class="field full"><label><i class="fa-solid fa-location-dot"></i> Residential Address</label><textarea id="edit_address"></textarea></div>
         </div>
         <div class="photo-box">
-          <div class="photo-preview" id="photoPreview">No Photo</div>
-          <div class="photo-tools">
-            <label>📷 Student Photograph</label>
-            <input type="file" id="photo" accept="image/*">
-            <small>JPG or PNG — image will be automatically compressed for ID card use.</small>
-            <div><button type="button" class="btn btn-light" id="removePhoto" style="padding:7px 14px;font-size:12px;">Remove Photo</button></div>
-          </div>
+            <div class="photo-preview" id="editPhotoPreview">No Photo</div>
+            <div class="photo-tools">
+                <label><i class="fa-solid fa-camera"></i> Change Photograph (Optional)</label>
+                <input type="file" id="edit_photo" accept="image/*">
+            </div>
         </div>
-        <div class="actions">
-          <button type="submit" class="btn btn-primary" id="submitBtn" style="min-width:240px;font-size:15px;padding:14px 28px;">✅ Submit Registration</button>
+        <div class="actions" style="justify-content:flex-start;margin-top:18px;">
+            <button type="button" class="btn btn-success" id="saveEditBtn">Save Changes</button>
+            <button type="button" class="btn btn-light" id="cancelEditBtn">Cancel</button>
         </div>
-      </form>
     </div>
-  </div>
-
-  <!-- ADMIN VIEW -->
-  <div id="adminView" class="hidden">
-    <div class="admin-header-bar">
-      <h2>📋 Administrator Dashboard</h2>
-      <div class="admin-tools">
-        <button type="button" class="btn btn-home" id="backHomeBtn" style="padding:8px 14px;font-size:13px;">⬅ Back to Home</button>
-        <button type="button" class="btn btn-success" id="exportBtn" style="padding:8px 14px;font-size:13px;">⬇ Export to Excel</button>
-        <button type="button" class="btn btn-gold" id="logoPickBtn" style="padding:8px 14px;font-size:13px;">🖼 Change Logo</button>
-        <button type="button" class="btn btn-gold" id="adminPicBtn" style="padding:8px 14px;font-size:13px;">👤 Admin Photo</button>
-        <button type="button" class="btn btn-danger" id="clearAllBtn" style="padding:8px 14px;font-size:13px;">🗑 Delete Local Data</button>
-        <button type="button" class="btn btn-primary" id="lockAdminBtn" style="padding:8px 14px;font-size:13px;background:#fff;color:#0b3d91;">🔒 Lock (Student Mode)</button>
-      </div>
-    </div>
-
-    <input type="file" id="logoInput" accept="image/*" style="display:none;">
-    <input type="file" id="adminPicInput" accept="image/*" style="display:none;">
-
-    <div class="cloud-status" id="cloudStatusBox">
-      <span id="cloudStatusText">Checking Google Sheets connection...</span>
-      <button type="button" class="btn btn-primary" id="refreshCloudBtn" style="padding:8px 16px;font-size:13px;">🔄 Refresh from Cloud</button>
-    </div>
-
-    <div class="stats-row">
-      <div class="stat-card"><div class="stat-label">Total Students</div><div class="stat-value" id="statTotal">0</div></div>
-      <div class="stat-card green"><div class="stat-label">Male Students</div><div class="stat-value" id="statMale">0</div></div>
-      <div class="stat-card amber"><div class="stat-label">Female Students</div><div class="stat-value" id="statFemale">0</div></div>
-      <div class="stat-card purple"><div class="stat-label">With Photograph</div><div class="stat-value" id="statPhoto">0</div></div>
-    </div>
-
-    <div class="card">
-      <div class="toolbar">
-        <input type="text" id="search" placeholder="🔍 Search by name, B-Form, contact, or class...">
-        <span class="count" id="count">Total Records: 0</span>
-      </div>
-      <div class="table-wrap">
-        <table id="dataTable">
-          <thead>
-            <tr>
-              <th>#</th><th>Student Name</th><th>Father's Name</th><th>Caste</th>
-              <th>Gender</th><th>Date of Birth</th><th>CNIC No</th><th>B-Form</th>
-              <th>Contact</th><th>Class / Course</th><th>Address</th><th>Photo</th><th>Actions</th>
-            </tr>
-          </thead>
-          <tbody id="tbody">
-            <tr><td colspan="13" class="empty">No records found.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-</div>
-
-<!-- ADMIN LOGIN MODAL -->
-<div class="modal-overlay" id="loginModal">
-  <div class="modal-box" style="max-width:380px;">
-    <h3>🔐 Administrator Login</h3>
-    <div class="field">
-      <label>Password / PIN</label>
-      <input type="password" id="adminPinInput" placeholder="Enter administrator password">
-    </div>
-    <div class="actions" style="justify-content:flex-start;margin-top:18px;">
-      <button type="button" class="btn btn-primary" id="loginSubmitBtn">Unlock Dashboard</button>
-      <button type="button" class="btn btn-light" id="loginCancelBtn">Cancel</button>
-    </div>
-  </div>
-</div>
-
-<!-- EDIT MODAL -->
-<div class="modal-overlay" id="editModal">
-  <div class="modal-box">
-    <h3>✏️ Edit Student Record</h3>
-    <div class="grid">
-      <div class="field"><label>Student Name <span class="req">*</span></label><input type="text" id="edit_name"></div>
-      <div class="field"><label>Father's Name <span class="req">*</span></label><input type="text" id="edit_father"></div>
-      <div class="field"><label>Caste / Tribe</label><input type="text" id="edit_caste"></div>
-      <div class="field"><label>Gender</label><select id="edit_gender"><option value="">-- Select --</option><option value="Male">Male</option><option value="Female">Female</option></select></div>
-      <div class="field"><label>Date of Birth</label><input type="date" id="edit_dob"></div>
-      <div class="field"><label>CNIC Number</label><input type="text" id="edit_cnic"></div>
-      <div class="field"><label>B-Form Number</label><input type="text" id="edit_bform"></div>
-      <div class="field"><label>Contact Number</label><input type="text" id="edit_contact"></div>
-      <div class="field"><label>Class / Course</label><input type="text" id="edit_cls"></div>
-      <div class="field full"><label>Residential Address</label><textarea id="edit_address"></textarea></div>
-    </div>
-    <div class="photo-box">
-      <div class="photo-preview" id="editPhotoPreview">No Photo</div>
-      <div class="photo-tools">
-        <label>Change Photograph (Optional)</label>
-        <input type="file" id="edit_photo" accept="image/*">
-      </div>
-    </div>
-    <div class="actions" style="justify-content:flex-start;margin-top:18px;">
-      <button type="button" class="btn btn-success" id="saveEditBtn">Save Changes</button>
-      <button type="button" class="btn btn-light" id="cancelEditBtn">Cancel</button>
-    </div>
-  </div>
 </div>
 
 <!-- ID CARD GENERATOR MODAL -->
 <div class="modal-overlay" id="idCardModal">
-  <div class="modal-box">
-    <div class="idcard-toolbar">
-      <h3>🪪 Student ID Card — <span id="idCardStudentTitle"></span></h3>
-      <div class="tool-btns">
-        <button type="button" class="btn btn-primary" id="printIdCardBtn" style="padding:8px 14px;font-size:13px;">🖨 Print ID Card</button>
-        <button type="button" class="btn btn-success" id="downloadFrontBtn" style="padding:8px 14px;font-size:13px;">⬇ Front PNG</button>
-        <button type="button" class="btn btn-success" id="downloadBackBtn" style="padding:8px 14px;font-size:13px;">⬇ Back PNG</button>
-        <button type="button" class="btn btn-light" id="closeIdCardBtn" style="padding:8px 14px;font-size:13px;">✖ Close</button>
-      </div>
-    </div>
-
-    <div class="idcard-grid">
-      <!-- FRONT CARD -->
-      <div class="id-card-wrap" id="idCardFront">
-        <div class="id-card-inner">
-          <div class="id-front-header">
-            <div class="id-logo">
-              <img id="cardLogoFront" src="logo.png" alt="Logo">
+    <div class="modal-box">
+        <div class="idcard-toolbar">
+            <h3><i class="fa-solid fa-id-card-clip"></i> Student ID Card — <span id="idCardStudentTitle"></span></h3>
+            <div class="tool-btns">
+                <button type="button" class="btn btn-primary" id="printIdCardBtn" style="padding:8px 14px;font-size:13px;"><i class="fa-solid fa-print"></i> Print ID Card</button>
+                <button type="button" class="btn btn-success" id="downloadFrontBtn" style="padding:8px 14px;font-size:13px;"><i class="fa-solid fa-download"></i> Front PNG</button>
+                <button type="button" class="btn btn-success" id="downloadBackBtn" style="padding:8px 14px;font-size:13px;"><i class="fa-solid fa-download"></i> Back PNG</button>
+                <button type="button" class="btn btn-light" id="closeIdCardBtn" style="padding:8px 14px;font-size:13px;"><i class="fa-solid fa-xmark"></i> Close</button>
             </div>
-            <div class="id-title">
-              <div class="t1">AL CHEMIST COMPUTER CENTER</div>
-              <div class="t2">KOT LALU</div>
-              <div class="t3">Affiliate with Beta Tech Wing 3, Kot Lalu</div>
-              <div class="t4">Administrator: Mr. Safdar Ali Jappa</div>
-            </div>
-          </div>
-
-          <div class="id-front-body">
-            <div class="id-left-col">
-              <div class="id-student-photo" id="cardStudentPhoto">No Photo</div>
-              <div class="id-number-badge" id="cardIdNumber">ID: AC-000000</div>
-              <div class="id-address-block">
-                <div class="id-label">Residential Address</div>
-                <div class="id-address-val" id="cardAddress">—</div>
-              </div>
-            </div>
-
-            <div class="id-right-col">
-              <div class="id-student-name" id="cardName">STUDENT NAME</div>
-              <div class="id-course" id="cardCourse">COURSE / CLASS: —</div>
-              <div class="id-divider"></div>
-
-              <div class="id-field">
-                <div class="id-label">Father Name</div>
-                <div class="id-val" id="cardFather">—</div>
-              </div>
-              <div class="id-field">
-                <div class="id-label">Caste / Tribe</div>
-                <div class="id-val" id="cardCaste">—</div>
-              </div>
-              <div class="id-field">
-                <div class="id-label">Gender</div>
-                <div class="id-val" id="cardGender">—</div>
-              </div>
-              <div class="id-field">
-                <div class="id-label">Date of Birth</div>
-                <div class="id-val" id="cardDob">—</div>
-              </div>
-              <div class="id-field">
-                <div class="id-label">CNIC / B-Form</div>
-                <div class="id-val" id="cardCnic">—</div>
-              </div>
-              <div class="id-field">
-                <div class="id-label">Contact</div>
-                <div class="id-val" id="cardContact">—</div>
-              </div>
-            </div>
-          </div>
-
-          <div class="id-front-footer">
-            <div class="ff-left">
-              <div class="ff-title">VALID STUDENT IDENTITY CARD</div>
-              <div class="ff-sub">If found, please return to AL CHEMIST COMPUTER CENTER KOT LALU</div>
-            </div>
-            <div class="ff-sign">
-              <div class="sig-line"></div>
-              <div class="sig-text">Authorized Signature</div>
-            </div>
-          </div>
         </div>
-      </div>
-
-      <!-- BACK CARD -->
-      <div class="id-card-wrap" id="idCardBack">
-        <div class="id-card-inner">
-          <div class="id-back-header">
-            <div class="id-logo">
-              <img id="cardLogoBack" src="logo.png" alt="Logo">
+        <div class="idcard-grid">
+            <!-- FRONT CARD -->
+            <div class="id-card-wrap" id="idCardFront">
+                <div class="id-card-inner">
+                    <div class="id-front-header">
+                        <div class="id-logo"><img id="cardLogoFront" src="logo.png" alt="Logo"></div>
+                        <div class="id-title">
+                            <div class="t1">AL CHEMIST COMPUTER CENTER</div>
+                            <div class="t2">KOT LALU</div>
+                            <div class="t3">Affiliate with Beta Tech Wing 3, Kot Lalu</div>
+                            <div class="t4">Administrator: Mr. Safdar Ali Jappa</div>
+                        </div>
+                    </div>
+                    <div class="id-front-body">
+                        <div class="id-left-col">
+                            <div class="id-student-photo" id="cardStudentPhoto">No Photo</div>
+                            <div class="id-number-badge" id="cardIdNumber">ID: AC-000000</div>
+                            <div class="id-address-block">
+                                <div class="id-label">Residential Address</div>
+                                <div class="id-address-val" id="cardAddress">—</div>
+                            </div>
+                        </div>
+                        <div class="id-right-col">
+                            <div class="id-student-name" id="cardName">STUDENT NAME</div>
+                            <div class="id-course" id="cardCourse">COURSE / CLASS: —</div>
+                            <div class="id-divider"></div>
+                            <div class="id-field"><div class="id-label">Father Name</div><div class="id-val" id="cardFather">—</div></div>
+                            <div class="id-field"><div class="id-label">Caste / Tribe</div><div class="id-val" id="cardCaste">—</div></div>
+                            <div class="id-field"><div class="id-label">Gender</div><div class="id-val" id="cardGender">—</div></div>
+                            <div class="id-field"><div class="id-label">Date of Birth</div><div class="id-val" id="cardDob">—</div></div>
+                            <div class="id-field"><div class="id-label">CNIC / B-Form</div><div class="id-val" id="cardCnic">—</div></div>
+                            <div class="id-field"><div class="id-label">Contact</div><div class="id-val" id="cardContact">—</div></div>
+                        </div>
+                    </div>
+                    <div class="id-front-footer">
+                        <div class="ff-left">
+                            <div class="ff-title">VALID STUDENT IDENTITY CARD</div>
+                            <div class="ff-sub">If found, please return to AL CHEMIST COMPUTER CENTER KOT LALU</div>
+                        </div>
+                        <div class="ff-sign">
+                            <div class="sig-line"></div>
+                            <div class="sig-text">Authorized Signature</div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="b-title">
-              <div class="t1">AL CHEMIST COMPUTER CENTER</div>
-              <div class="t2">KOT LALU</div>
+
+            <!-- BACK CARD -->
+            <div class="id-card-wrap" id="idCardBack">
+                <div class="id-card-inner">
+                    <div class="id-back-header">
+                        <div class="id-logo"><img id="cardLogoBack" src="logo.png" alt="Logo"></div>
+                        <div class="b-title">
+                            <div class="t1">AL CHEMIST COMPUTER CENTER</div>
+                            <div class="t2">KOT LALU</div>
+                        </div>
+                    </div>
+                    <div class="id-back-body">
+                        <div class="id-sec-title">ABOUT THE ACADEMY</div>
+                        <div class="id-about-text">Al Chemist Computer Center Kot Lalu is a professional IT training institute affiliated with Beta Tech Wing 3, Kot Lalu.</div>
+                        <div class="id-admin-highlight">Administrator: Mr. Safdar Ali Jappa</div>
+                        <div class="id-courses-box">
+                            <div class="id-sec-title">COURSES OFFERED</div>
+                            <ul class="id-courses-list">
+                                <li>DIT (Diploma in Information Technology)</li>
+                                <li>CIT (Certificate in Information Technology)</li>
+                                <li>Office Management &amp; MS Office Suite</li>
+                                <li>Graphic Designing &amp; Freelancing Basics</li>
+                            </ul>
+                        </div>
+                        <div class="id-sec-title">ID CARD RULES &amp; TERMS</div>
+                        <ol class="id-rules-list">
+                            <li>This ID card is the property of Al Chemist Computer Center.</li>
+                            <li>Card must be carried within the academy premises.</li>
+                            <li>If found, please return to the academy administration.</li>
+                            <li>Card is non-transferable and valid only for the named student.</li>
+                        </ol>
+                        <div class="id-back-bottom">
+                            <div class="b-sign-left">
+                                <div class="s1">Mr. Safdar Ali Jappa</div>
+                                <div class="s2">Administrator / Director</div>
+                            </div>
+                            <div class="id-back-admin-pic">
+                                <img id="cardAdminPhoto" src="" alt="Admin">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="id-back-footer-strip">AL CHEMIST COMPUTER CENTER KOT LALU — AFFILIATED WITH BETA TECH WING 3, KOT LALU</div>
+                </div>
             </div>
-          </div>
-
-          <div class="id-back-body">
-            <div class="id-sec-title">ABOUT THE ACADEMY</div>
-            <div class="id-about-text">
-              Al Chemist Computer Center Kot Lalu is a professional IT training institute affiliated with Beta Tech Wing 3, Kot Lalu.
-            </div>
-            <div class="id-admin-highlight">Administrator: Mr. Safdar Ali Jappa</div>
-
-            <div class="id-courses-box">
-              <div class="id-sec-title">COURSES OFFERED</div>
-              <ul class="id-courses-list">
-                <li>DIT (Diploma in Information Technology)</li>
-                <li>CIT (Certificate in Information Technology)</li>
-                <li>Office Management &amp; MS Office Suite</li>
-                <li>Graphic Designing &amp; Freelancing Basics</li>
-              </ul>
-            </div>
-
-            <div class="id-sec-title">ID CARD RULES &amp; TERMS</div>
-            <ol class="id-rules-list">
-              <li>This ID card is the property of Al Chemist Computer Center.</li>
-              <li>Card must be carried within the academy premises.</li>
-              <li>If found, please return to the academy administration.</li>
-              <li>Card is non-transferable and valid only for the named student.</li>
-            </ol>
-
-            <div class="id-back-bottom">
-              <div class="b-sign-left">
-                <div class="s1">Mr. Safdar Ali Jappa</div>
-                <div class="s2">Administrator / Director</div>
-              </div>
-              <div class="id-back-admin-pic">
-                <img id="cardAdminPhoto" src="" alt="Admin">
-              </div>
-            </div>
-          </div>
-
-          <div class="id-back-footer-strip">
-            AL CHEMIST COMPUTER CENTER KOT LALU — AFFILIATED WITH BETA TECH WING 3, KOT LALU
-          </div>
         </div>
-      </div>
     </div>
-  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -1087,12 +669,11 @@
 /* ============================================================
    GOOGLE SHEETS LINK & CONFIG
    ============================================================ */
-const GAS_URL = "https://script.google.com/macros/s/AKfycbzq5uPTOYo4X0hrVWclEffizvXSG88S-I9ewC9mRsh4FndIg344zGbSo2kOaT3XX8bymQ/exec";
-const ADMIN_PIN = "admin123";
-
-const STORAGE_KEY   = 'bachon_ka_data_v1';
-const LOGO_KEY      = 'center_logo_v1';
-const ADMIN_PIC_KEY = 'admin_pic_v1';
+const GAS_URL         = "https://script.google.com/macros/s/AKfycbzq5uPTOYo4X0hrVWclEffizvXSG88S-I9ewC9mRsh4FndIg344zGbSo2kOaT3XX8bymQ/exec";
+const ADMIN_PIN       = "admin123";
+const STORAGE_KEY     = 'bachon_ka_data_v1';
+const LOGO_KEY        = 'center_logo_v1';
+const ADMIN_PIC_KEY   = 'admin_pic_v1';
 
 let records = [];
 let photoData = '';
@@ -1100,210 +681,214 @@ let editPhotoData = '';
 let currentEditIndex = -1;
 
 const DEFAULT_LOGO_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-    <circle cx="60" cy="60" r="56" fill="#0b3d91"/>
-    <circle cx="60" cy="60" r="48" fill="#ffffff" stroke="#16803c" stroke-width="4"/>
-    <text x="60" y="56" font-size="14" font-weight="bold" text-anchor="middle" fill="#0b3d91" font-family="Arial">AL</text>
-    <text x="60" y="72" font-size="10" font-weight="bold" text-anchor="middle" fill="#16803c" font-family="Arial">CHEMIST</text>
-    <text x="60" y="84" font-size="6.5" text-anchor="middle" fill="#0b3d91" font-family="Arial">COMPUTER CENTER</text>
-  </svg>`
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="56" fill="#0b3d91"/>
+        <circle cx="60" cy="60" r="48" fill="#ffffff" stroke="#16803c" stroke-width="4"/>
+        <text x="60" y="56" font-size="14" font-weight="bold" text-anchor="middle" fill="#0b3d91" font-family="Arial">AL</text>
+        <text x="60" y="72" font-size="10" font-weight="bold" text-anchor="middle" fill="#16803c" font-family="Arial">CHEMIST</text>
+        <text x="60" y="84" font-size="6.5" text-anchor="middle" fill="#0b3d91" font-family="Arial">COMPUTER CENTER</text>
+    </svg>`
 );
 
 const DEFAULT_ADMIN_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
-    <circle cx="40" cy="40" r="40" fill="#fde047"/>
-    <circle cx="40" cy="32" r="14" fill="#0b3d91"/>
-    <path d="M12 74c4-16 20-24 28-24s24 8 28 24" fill="#0b3d91"/>
-  </svg>`
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+        <circle cx="40" cy="40" r="40" fill="#fde047"/>
+        <circle cx="40" cy="32" r="14" fill="#0b3d91"/>
+        <path d="M12 74c4-16 20-24 28-24s24 8 28 24" fill="#0b3d91"/>
+    </svg>`
 );
 
 /* HELPERS */
 function esc(s){
-  return String(s == null ? '' : s)
+    return String(s == null ? '' : s)
     .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
     .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
+
 function val(id){ return document.getElementById(id).value.trim(); }
+
 function toast(msg){
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(t._tm);
-  t._tm = setTimeout(()=> t.classList.remove('show'), 3500);
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._tm);
+    t._tm = setTimeout(()=> t.classList.remove('show'), 3500);
 }
+
 function dateStamp(){
-  const d = new Date(), p = n => String(n).padStart(2,'0');
-  return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes());
+    const d = new Date(), p = n => String(n).padStart(2,'0');
+    return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes());
 }
+
 function getCardId(rec){
-  if(rec.cardId) return rec.cardId;
-  const base = String(rec.id || Date.now()).slice(-6).padStart(6,'0');
-  rec.cardId = 'AC-' + base;
-  return rec.cardId;
+    if(rec.cardId) return rec.cardId;
+    const base = String(rec.id || Date.now()).slice(-6).padStart(6,'0');
+    rec.cardId = 'AC-' + base;
+    return rec.cardId;
 }
 
 /* LOGO & ADMIN PHOTO */
 function loadSavedLogo(){
-  const saved = localStorage.getItem(LOGO_KEY);
-  if(saved){
-    document.getElementById('centerLogo').src = saved;
-  }
+    const saved = localStorage.getItem(LOGO_KEY);
+    if(saved){ document.getElementById('centerLogo').src = saved; }
 }
+
 function loadSavedAdminPic(){
-  const saved = localStorage.getItem(ADMIN_PIC_KEY) || DEFAULT_ADMIN_SVG;
-  document.getElementById('adminAvatar').src = saved;
+    const saved = localStorage.getItem(ADMIN_PIC_KEY) || DEFAULT_ADMIN_SVG;
+    document.getElementById('adminAvatar').src = saved;
 }
 
-document.getElementById('logoPickBtn').addEventListener('click', () => {
-  document.getElementById('logoInput').click();
-});
+document.getElementById('logoPickBtn').addEventListener('click', () => { document.getElementById('logoInput').click(); });
 document.getElementById('logoInput').addEventListener('change', async function(){
-  const file = this.files[0];
-  if(!file) return;
-  if(!file.type.startsWith('image/')){ toast('Please select a valid image file.'); return; }
-  try{
-    const dataUrl = await compressImage(file, 400, 0.85);
-    document.getElementById('centerLogo').src = dataUrl;
-    try{ localStorage.setItem(LOGO_KEY, dataUrl); }catch(e){}
-    toast('✅ Center logo updated successfully.');
-  }catch(err){ toast('Failed to load logo image.'); }
+    const file = this.files[0];
+    if(!file) return;
+    if(!file.type.startsWith('image/')){ toast('Please select a valid image file.'); return; }
+    try{
+        const dataUrl = await compressImage(file, 400, 0.85);
+        document.getElementById('centerLogo').src = dataUrl;
+        try{ localStorage.setItem(LOGO_KEY, dataUrl); }catch(e){}
+        toast('✅ Center logo updated successfully.');
+    }catch(err){
+        toast('Failed to load logo image.');
+    }
 });
 
-document.getElementById('adminPicBtn').addEventListener('click', () => {
-  document.getElementById('adminPicInput').click();
-});
+document.getElementById('adminPicBtn').addEventListener('click', () => { document.getElementById('adminPicInput').click(); });
 document.getElementById('adminPicInput').addEventListener('change', async function(){
-  const file = this.files[0];
-  if(!file) return;
-  if(!file.type.startsWith('image/')){ toast('Please select a valid image file.'); return; }
-  try{
-    const dataUrl = await compressImage(file, 240, 0.85);
-    document.getElementById('adminAvatar').src = dataUrl;
-    try{ localStorage.setItem(ADMIN_PIC_KEY, dataUrl); }catch(e){}
-    toast('✅ Administrator photo updated successfully.');
-  }catch(err){ toast('Failed to load admin photo.'); }
+    const file = this.files[0];
+    if(!file) return;
+    if(!file.type.startsWith('image/')){ toast('Please select a valid image file.'); return; }
+    try{
+        const dataUrl = await compressImage(file, 240, 0.85);
+        document.getElementById('adminAvatar').src = dataUrl;
+        try{ localStorage.setItem(ADMIN_PIC_KEY, dataUrl); }catch(e){}
+        toast('✅ Administrator photo updated successfully.');
+    }catch(err){
+        toast('Failed to load admin photo.');
+    }
 });
 
 /* STORAGE */
 function loadRecords(){
-  try { records = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
-  catch(e){ records = []; }
+    try { records = JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+    catch(e){ records = []; }
 }
+
 function saveRecords(){
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }
-  catch(e){ toast('Storage full. Please export and delete old records.'); }
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(records)); }
+    catch(e){ toast('Storage full. Please export and delete old records.'); }
 }
 
 /* IMAGE COMPRESS */
 function compressImage(file, maxW, quality){
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = e => {
-      const img = new Image();
-      img.onload = () => {
-        const scale = Math.min(1, maxW / img.width);
-        const canvas = document.createElement('canvas');
-        canvas.width  = Math.round(img.width  * scale);
-        canvas.height = Math.round(img.height * scale);
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL('image/jpeg', quality));
-      };
-      img.onerror = reject;
-      img.src = e.target.result;
-    };
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+            const img = new Image();
+            img.onload = () => {
+                const scale = Math.min(1, maxW / img.width);
+                const canvas = document.createElement('canvas');
+                canvas.width  = Math.round(img.width  * scale);
+                canvas.height = Math.round(img.height * scale);
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                resolve(canvas.toDataURL('image/jpeg', quality));
+            };
+            img.onerror = reject;
+            img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+    });
 }
 
 /* STUDENT PHOTO */
 function showPreview(){
-  const box = document.getElementById('photoPreview');
-  box.innerHTML = photoData ? '<img src="' + photoData + '" alt="Student Photo">' : 'No Photo';
+    const box = document.getElementById('photoPreview');
+    box.innerHTML = photoData ? '<img src="' + photoData + '" alt="Student Photo">' : 'No Photo';
 }
+
 document.getElementById('photo').addEventListener('change', async function(){
-  const file = this.files[0];
-  if(!file) return;
-  if(!file.type.startsWith('image/')){ toast('Please select a valid image file.'); this.value = ''; return; }
-  try{
-    photoData = await compressImage(file, 420, 0.78);
-    showPreview();
-  }catch(err){ toast('Failed to load image.'); }
+    const file = this.files[0];
+    if(!file) return;
+    if(!file.type.startsWith('image/')){ toast('Please select a valid image file.'); this.value = ''; return; }
+    try{
+        photoData = await compressImage(file, 420, 0.78);
+        showPreview();
+    }catch(err){
+        toast('Failed to load image.');
+    }
 });
+
 document.getElementById('removePhoto').addEventListener('click', () => {
-  photoData = '';
-  document.getElementById('photo').value = '';
-  showPreview();
+    photoData = '';
+    document.getElementById('photo').value = '';
+    showPreview();
 });
 
 /* SUBMIT FORM */
 document.getElementById('dataForm').addEventListener('submit', async function(e){
-  e.preventDefault();
-
-  const rec = {
-    id: Date.now(),
-    name: val('name'),
-    father: val('father'),
-    caste: val('caste'),
-    gender: val('gender'),
-    dob: val('dob'),
-    cnic: val('cnic'),
-    bform: val('bform'),
-    contact: val('contact'),
-    cls: val('cls'),
-    address: val('address'),
-    photo: photoData
-  };
-  rec.cardId = 'AC-' + String(rec.id).slice(-6);
-
-  if(!rec.name || !rec.father){
-    toast('Student Name and Father\'s Name are required.');
-    return;
-  }
-
-  const btn = document.getElementById('submitBtn');
-
-  if (GAS_URL) {
-    btn.disabled = true;
-    btn.textContent = 'Submitting...';
-    try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 15000);
-
-      await fetch(GAS_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: JSON.stringify(rec),
-        signal: controller.signal
-      });
-      clearTimeout(timeoutId);
-
-      records.push(rec);
-      saveRecords();
-      resetStudentForm();
-      toast('✅ Registration submitted successfully!');
-    } catch (err) {
-      console.error('Submission error:', err);
-      toast('⚠️ Submission failed. Please check internet and try again.');
-    } finally {
-      btn.disabled = false;
-      btn.textContent = '✅ Submit Registration';
+    e.preventDefault();
+    const rec = {
+        id: Date.now(),
+        name: val('name'),
+        father: val('father'),
+        caste: val('caste'),
+        gender: val('gender'),
+        dob: val('dob'),
+        cnic: val('cnic'),
+        bform: val('bform'),
+        contact: val('contact'),
+        cls: val('cls'),
+        address: val('address'),
+        photo: photoData
+    };
+    rec.cardId = 'AC-' + String(rec.id).slice(-6);
+    
+    if(!rec.name || !rec.father){
+        toast('Student Name and Father\'s Name are required.');
+        return;
     }
-  } else {
-    records.push(rec);
-    saveRecords();
-    resetStudentForm();
-    toast('✅ Registration submitted successfully.');
-  }
+    
+    const btn = document.getElementById('submitBtn');
+    if (GAS_URL) {
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
+        try {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 15000);
+            await fetch(GAS_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: JSON.stringify(rec),
+                signal: controller.signal
+            });
+            clearTimeout(timeoutId);
+            records.push(rec);
+            saveRecords();
+            resetStudentForm();
+            toast('✅ Registration submitted successfully!');
+        } catch (err) {
+            console.error('Submission error:', err);
+            toast('⚠️ Submission failed. Please check internet and try again.');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> Submit Registration';
+        }
+    } else {
+        records.push(rec);
+        saveRecords();
+        resetStudentForm();
+        toast('✅ Registration submitted successfully.');
+    }
 });
 
 function resetStudentForm(){
-  document.getElementById('dataForm').reset();
-  photoData = '';
-  showPreview();
+    document.getElementById('dataForm').reset();
+    photoData = '';
+    showPreview();
 }
 
 /* ADMIN LOGIN */
@@ -1311,156 +896,159 @@ const loginModal = document.getElementById('loginModal');
 const adminPinInput = document.getElementById('adminPinInput');
 
 document.getElementById('openAdminLoginBtn').addEventListener('click', () => {
-  adminPinInput.value = '';
-  loginModal.classList.add('show');
-  adminPinInput.focus();
+    adminPinInput.value = '';
+    loginModal.classList.add('show');
+    adminPinInput.focus();
 });
+
 document.getElementById('loginCancelBtn').addEventListener('click', () => loginModal.classList.remove('show'));
 document.getElementById('loginSubmitBtn').addEventListener('click', tryAdminLogin);
 adminPinInput.addEventListener('keydown', e => { if(e.key === 'Enter') tryAdminLogin(); });
 
 function tryAdminLogin(){
-  if(adminPinInput.value === ADMIN_PIN){
-    loginModal.classList.remove('show');
-    enterAdminMode();
-  } else {
-    toast('❌ Incorrect password. Please try again.');
-    adminPinInput.value = '';
-    adminPinInput.focus();
-  }
+    if(adminPinInput.value === ADMIN_PIN){
+        loginModal.classList.remove('show');
+        enterAdminMode();
+    } else {
+        toast('❌ Incorrect password. Please try again.');
+        adminPinInput.value = '';
+        adminPinInput.focus();
+    }
 }
 
 function enterAdminMode(){
-  document.getElementById('studentView').classList.add('hidden');
-  document.getElementById('adminView').classList.remove('hidden');
-  document.getElementById('openAdminLoginBtn').style.display = 'none';
-  loadRecords();
-  updateCloudStatus();
-  render();
-  window.scrollTo({top:0,behavior:'smooth'});
+    document.getElementById('studentView').classList.add('hidden');
+    document.getElementById('adminView').classList.remove('hidden');
+    document.getElementById('openAdminLoginBtn').style.display = 'none';
+    loadRecords();
+    updateCloudStatus();
+    render();
+    window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function lockAdminMode(){
-  document.getElementById('adminView').classList.add('hidden');
-  document.getElementById('studentView').classList.remove('hidden');
-  document.getElementById('openAdminLoginBtn').style.display = '';
-  resetStudentForm();
-  window.scrollTo({top:0,behavior:'smooth'});
+    document.getElementById('adminView').classList.add('hidden');
+    document.getElementById('studentView').classList.remove('hidden');
+    document.getElementById('openAdminLoginBtn').style.display = '';
+    resetStudentForm();
+    window.scrollTo({top:0,behavior:'smooth'});
 }
-document.getElementById('lockAdminBtn').addEventListener('click', lockAdminMode);
 
+document.getElementById('lockAdminBtn').addEventListener('click', lockAdminMode);
 document.getElementById('backHomeBtn').addEventListener('click', () => {
-  if (confirm('Return to the Student Registration home screen?')) {
-    lockAdminMode();
-    toast('🏠 Back to Student Home.');
-  }
+    if (confirm('Return to the Student Registration home screen?')) {
+        lockAdminMode();
+        toast('🏠 Back to Student Home.');
+    }
 });
 
 /* CLOUD STATUS */
 function updateCloudStatus(){
-  const box = document.getElementById('cloudStatusBox');
-  const txt = document.getElementById('cloudStatusText');
-  const btn = document.getElementById('refreshCloudBtn');
-  if (GAS_URL) {
-    box.className = 'cloud-status ok';
-    txt.innerHTML = '✅ <strong>Google Sheets Connected</strong> — Student submissions will sync automatically.';
-    btn.disabled = false;
-  } else {
-    box.className = 'cloud-status warn';
-    txt.innerHTML = '⚠️ <strong>Google Sheets Not Configured</strong> — Paste your Web App URL in the GAS_URL variable.';
-    btn.disabled = true;
-  }
+    const box = document.getElementById('cloudStatusBox');
+    const txt = document.getElementById('cloudStatusText');
+    const btn = document.getElementById('refreshCloudBtn');
+    if (GAS_URL) {
+        box.className = 'cloud-status ok';
+        txt.innerHTML = '✅ <strong>Google Sheets Connected</strong> — Student submissions will sync automatically.';
+        btn.disabled = false;
+    } else {
+        box.className = 'cloud-status warn';
+        txt.innerHTML = '⚠️ <strong>Google Sheets Not Configured</strong> — Paste your Web App URL in the GAS_URL variable.';
+        btn.disabled = true;
+    }
 }
 
 /* REFRESH FROM CLOUD */
 document.getElementById('refreshCloudBtn').addEventListener('click', async () => {
-  if (!GAS_URL) { toast('Google Sheets URL not configured.'); return; }
-  if (records.length > 0) {
-    const ok = confirm('Refreshing from cloud will replace local records with Google Sheets data. Continue?');
-    if (!ok) return;
-  }
-  const btn = document.getElementById('refreshCloudBtn');
-  btn.disabled = true;
-  btn.textContent = '⏳ Syncing...';
-  try {
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 20000);
-    const resp = await fetch(GAS_URL, { signal: controller.signal });
-    clearTimeout(timeoutId);
-    const data = await resp.json();
-    if (data.status !== 'success') throw new Error(data.message || 'Unknown error');
-
-    records = (data.records || []).map((r, i) => ({
-      id: Date.now() + i,
-      name: r['Name'] || '',
-      father: r['Father Name'] || '',
-      caste: r['Caste'] || '',
-      gender: r['Gender'] || '',
-      dob: r['Date of Birth'] || '',
-      cnic: r['CNIC No'] || '',
-      bform: r['B-Form No'] || '',
-      contact: r['Contact'] || '',
-      cls: r['Class'] || '',
-      address: r['Address'] || '',
-      photo: r['Photo Link'] || '',
-      cardId: 'AC-' + String(Date.now() + i).slice(-6)
-    }));
-    saveRecords();
-    render();
-    toast('✅ Synced ' + records.length + ' record(s) from Google Sheets.');
-  } catch (err) {
-    console.error('Refresh error:', err);
-    toast('⚠️ Failed to fetch: ' + err.message);
-  } finally {
-    btn.disabled = false;
-    btn.textContent = '🔄 Refresh from Cloud';
-  }
+    if (!GAS_URL) { toast('Google Sheets URL not configured.'); return; }
+    if (records.length > 0) {
+        const ok = confirm('Refreshing from cloud will replace local records with Google Sheets data. Continue?');
+        if (!ok) return;
+    }
+    const btn = document.getElementById('refreshCloudBtn');
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Syncing...';
+    try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 20000);
+        const resp = await fetch(GAS_URL, { signal: controller.signal });
+        clearTimeout(timeoutId);
+        const data = await resp.json();
+        if (data.status !== 'success') throw new Error(data.message || 'Unknown error');
+        
+        records = (data.records || []).map((r, i) => ({
+            id: Date.now() + i,
+            name: r['Name'] || '',
+            father: r['Father Name'] || '',
+            caste: r['Caste'] || '',
+            gender: r['Gender'] || '',
+            dob: r['Date of Birth'] || '',
+            cnic: r['CNIC No'] || '',
+            bform: r['B-Form No'] || '',
+            contact: r['Contact'] || '',
+            cls: r['Class'] || '',
+            address: r['Address'] || '',
+            photo: r['Photo Link'] || '',
+            cardId: 'AC-' + String(Date.now() + i).slice(-6)
+        }));
+        saveRecords();
+        render();
+        toast('✅ Synced ' + records.length + ' record(s) from Google Sheets.');
+    } catch (err) {
+        console.error('Refresh error:', err);
+        toast('⚠️ Failed to fetch: ' + err.message);
+    } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-rotate"></i> Refresh from Cloud';
+    }
 });
 
 /* RENDER TABLE */
 function render(){
-  const q = (document.getElementById('search').value || '').trim().toLowerCase();
-  const tbody = document.getElementById('tbody');
-
-  document.getElementById('statTotal').textContent  = records.length;
-  document.getElementById('statMale').textContent   = records.filter(r => r.gender === 'Male').length;
-  document.getElementById('statFemale').textContent = records.filter(r => r.gender === 'Female').length;
-  document.getElementById('statPhoto').textContent  = records.filter(r => r.photo).length;
-
-  const list = records.map((r,i)=>({r,i})).filter(({r}) => {
-    if(!q) return true;
-    return [r.name, r.father, r.caste, r.gender, r.dob, r.cnic, r.bform, r.contact, r.cls, r.address]
-      .some(v => String(v || '').toLowerCase().includes(q));
-  });
-
-  document.getElementById('count').textContent = 'Total Records: ' + records.length + (q ? ' | Found: ' + list.length : '');
-
-  if(list.length === 0){
-    tbody.innerHTML = '<tr><td colspan="13" class="empty">No records found.</td></tr>';
-    return;
-  }
-
-  tbody.innerHTML = list.map(({r,i}) => `
-    <tr>
-      <td>${i+1}</td>
-      <td><strong>${esc(r.name)}</strong></td>
-      <td>${esc(r.father)}</td>
-      <td>${esc(r.caste)}</td>
-      <td>${esc(r.gender)}</td>
-      <td>${esc(r.dob)}</td>
-      <td>${esc(r.cnic)}</td>
-      <td>${esc(r.bform)}</td>
-      <td>${esc(r.contact)}</td>
-      <td>${esc(r.cls)}</td>
-      <td>${esc(r.address)}</td>
-      <td>${r.photo ? '<img src="' + r.photo + '" alt="Photo">' : '—'}</td>
-      <td>
-        <button class="mini-btn mini-id" onclick="openIdCardModal(${i})">🪪 ID Card</button>
-        <button class="mini-btn mini-edit" onclick="openEditModal(${i})">Edit</button>
-        <button class="mini-btn mini-del" onclick="deleteRecord(${i})">Delete</button>
-      </td>
-    </tr>`).join('');
+    const q = (document.getElementById('search').value || '').trim().toLowerCase();
+    const tbody = document.getElementById('tbody');
+    
+    document.getElementById('statTotal').textContent   = records.length;
+    document.getElementById('statMale').textContent    = records.filter(r => r.gender === 'Male').length;
+    document.getElementById('statFemale').textContent  = records.filter(r => r.gender === 'Female').length;
+    document.getElementById('statPhoto').textContent   = records.filter(r => r.photo).length;
+    
+    const list = records.map((r,i)=>({r,i})).filter(({r}) => {
+        if(!q) return true;
+        return [r.name, r.father, r.caste, r.gender, r.dob, r.cnic, r.bform, r.contact, r.cls, r.address]
+        .some(v => String(v || '').toLowerCase().includes(q));
+    });
+    
+    document.getElementById('count').textContent = 'Total Records: ' + records.length + (q ? ' | Found: ' + list.length : '');
+    
+    if(list.length === 0){
+        tbody.innerHTML = '<tr><td colspan="13" class="empty">No records found.</td></tr>';
+        return;
+    }
+    
+    tbody.innerHTML = list.map(({r,i}) => `
+        <tr>
+            <td>${i+1}</td>
+            <td><strong>${esc(r.name)}</strong></td>
+            <td>${esc(r.father)}</td>
+            <td>${esc(r.caste)}</td>
+            <td>${esc(r.gender)}</td>
+            <td>${esc(r.dob)}</td>
+            <td>${esc(r.cnic)}</td>
+            <td>${esc(r.bform)}</td>
+            <td>${esc(r.contact)}</td>
+            <td>${esc(r.cls)}</td>
+            <td>${esc(r.address)}</td>
+            <td>${r.photo ? '<img src="' + r.photo + '" alt="Photo">' : '—'}</td>
+            <td>
+                <button class="mini-btn mini-id" onclick="openIdCardModal(${i})"><i class="fa-solid fa-id-card"></i> ID Card</button>
+                <button class="mini-btn mini-edit" onclick="openEditModal(${i})"><i class="fa-solid fa-pen"></i> Edit</button>
+                <button class="mini-btn mini-del" onclick="deleteRecord(${i})"><i class="fa-solid fa-trash"></i> Delete</button>
+            </td>
+        </tr>
+    `).join('');
 }
+
 document.getElementById('search').addEventListener('input', render);
 
 /* ============================================================
@@ -1469,191 +1057,192 @@ document.getElementById('search').addEventListener('input', render);
 const idCardModal = document.getElementById('idCardModal');
 
 function openIdCardModal(i){
-  const r = records[i];
-  if(!r){ toast('Record not found.'); return; }
-
-  const cardId = getCardId(r);
-  saveRecords();
-
-  document.getElementById('idCardStudentTitle').textContent = r.name || 'Student';
-
-  const logoEl = document.getElementById('centerLogo');
-  const logoSrc = logoEl.complete && logoEl.naturalWidth > 0 ? logoEl.src : DEFAULT_LOGO_SVG;
-  document.getElementById('cardLogoFront').src = logoSrc;
-  document.getElementById('cardLogoBack').src  = logoSrc;
-
-  const adminSrc = localStorage.getItem(ADMIN_PIC_KEY) || DEFAULT_ADMIN_SVG;
-  document.getElementById('cardAdminPhoto').src = adminSrc;
-
-  const photoBox = document.getElementById('cardStudentPhoto');
-  if(r.photo){
-    photoBox.innerHTML = '<img src="' + r.photo + '" alt="Student Photo">';
-  } else {
-    photoBox.innerHTML = '<span>No Photo</span>';
-  }
-
-  document.getElementById('cardIdNumber').textContent = 'ID: ' + cardId;
-  document.getElementById('cardName').textContent     = (r.name || '—').toUpperCase();
-  document.getElementById('cardCourse').textContent   = 'COURSE / CLASS: ' + (r.cls || '—').toUpperCase();
-  document.getElementById('cardFather').textContent   = r.father || '—';
-  document.getElementById('cardCaste').textContent    = r.caste || '—';
-  document.getElementById('cardGender').textContent   = r.gender || '—';
-  document.getElementById('cardDob').textContent      = r.dob || '—';
-
-  const cnicOrBform = r.cnic || r.bform || '—';
-  document.getElementById('cardCnic').textContent     = cnicOrBform;
-  document.getElementById('cardContact').textContent  = r.contact || '—';
-  document.getElementById('cardAddress').textContent  = r.address || '—';
-
-  idCardModal.classList.add('show');
+    const r = records[i];
+    if(!r){ toast('Record not found.'); return; }
+    
+    const cardId = getCardId(r);
+    saveRecords();
+    
+    document.getElementById('idCardStudentTitle').textContent = r.name || 'Student';
+    
+    const logoEl = document.getElementById('centerLogo');
+    const logoSrc = logoEl.complete && logoEl.naturalWidth > 0 ? logoEl.src : DEFAULT_LOGO_SVG;
+    document.getElementById('cardLogoFront').src = logoSrc;
+    document.getElementById('cardLogoBack').src  = logoSrc;
+    
+    const adminSrc = localStorage.getItem(ADMIN_PIC_KEY) || DEFAULT_ADMIN_SVG;
+    document.getElementById('cardAdminPhoto').src = adminSrc;
+    
+    const photoBox = document.getElementById('cardStudentPhoto');
+    if(r.photo){
+        photoBox.innerHTML = '<img src="' + r.photo + '" alt="Student Photo">';
+    } else {
+        photoBox.innerHTML = '<span>No Photo</span>';
+    }
+    
+    document.getElementById('cardIdNumber').textContent = 'ID: ' + cardId;
+    document.getElementById('cardName').textContent     = (r.name || '—').toUpperCase();
+    document.getElementById('cardCourse').textContent   = 'COURSE / CLASS: ' + (r.cls || '—').toUpperCase();
+    document.getElementById('cardFather').textContent   = r.father || '—';
+    document.getElementById('cardCaste').textContent    = r.caste || '—';
+    document.getElementById('cardGender').textContent   = r.gender || '—';
+    document.getElementById('cardDob').textContent      = r.dob || '—';
+    
+    const cnicOrBform = r.cnic || r.bform || '—';
+    document.getElementById('cardCnic').textContent     = cnicOrBform;
+    document.getElementById('cardContact').textContent  = r.contact || '—';
+    document.getElementById('cardAddress').textContent  = r.address || '—';
+    
+    idCardModal.classList.add('show');
 }
 
-document.getElementById('closeIdCardBtn').addEventListener('click', () => {
-  idCardModal.classList.remove('show');
-});
-
-document.getElementById('printIdCardBtn').addEventListener('click', () => {
-  window.print();
-});
+document.getElementById('closeIdCardBtn').addEventListener('click', () => { idCardModal.classList.remove('show'); });
+document.getElementById('printIdCardBtn').addEventListener('click', () => { window.print(); });
 
 async function downloadCardAsPNG(elementId, fileName){
-  const el = document.getElementById(elementId);
-  if(!el) return;
-  try {
-    toast('⏳ Generating image...');
-    const canvas = await html2canvas(el, {
-      scale: 3,
-      useCORS: true,
-      backgroundColor: '#0b3d91'
-    });
-    const link = document.createElement('a');
-    link.download = fileName + '.png';
-    link.href = canvas.toDataURL('image/png');
-    link.click();
-    toast('✅ Image downloaded successfully.');
-  } catch(err){
-    console.error(err);
-    toast('⚠️ Could not generate PNG. Try Print option.');
-  }
+    const el = document.getElementById(elementId);
+    if(!el) return;
+    try {
+        toast('⏳ Generating image...');
+        const canvas = await html2canvas(el, { scale: 3, useCORS: true, backgroundColor: '#0b3d91' });
+        const link = document.createElement('a');
+        link.download = fileName + '.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        toast('✅ Image downloaded successfully.');
+    } catch(err){
+        console.error(err);
+        toast('⚠️ Could not generate PNG. Try Print option.');
+    }
 }
 
 document.getElementById('downloadFrontBtn').addEventListener('click', () => {
-  const title = document.getElementById('idCardStudentTitle').textContent.replace(/\s+/g,'_');
-  downloadCardAsPNG('idCardFront', 'ID_Card_Front_' + title);
+    const title = document.getElementById('idCardStudentTitle').textContent.replace(/\s+/g,'_');
+    downloadCardAsPNG('idCardFront', 'ID_Card_Front_' + title);
 });
 
 document.getElementById('downloadBackBtn').addEventListener('click', () => {
-  const title = document.getElementById('idCardStudentTitle').textContent.replace(/\s+/g,'_');
-  downloadCardAsPNG('idCardBack', 'ID_Card_Back_' + title);
+    const title = document.getElementById('idCardStudentTitle').textContent.replace(/\s+/g,'_');
+    downloadCardAsPNG('idCardBack', 'ID_Card_Back_' + title);
 });
 
 /* EDIT */
 const editModal = document.getElementById('editModal');
+
 function openEditModal(i){
-  currentEditIndex = i;
-  const r = records[i];
-  document.getElementById('edit_name').value    = r.name    || '';
-  document.getElementById('edit_father').value  = r.father  || '';
-  document.getElementById('edit_caste').value   = r.caste   || '';
-  document.getElementById('edit_gender').value  = r.gender  || '';
-  document.getElementById('edit_dob').value     = r.dob     || '';
-  document.getElementById('edit_cnic').value    = r.cnic    || '';
-  document.getElementById('edit_bform').value   = r.bform   || '';
-  document.getElementById('edit_contact').value = r.contact || '';
-  document.getElementById('edit_cls').value     = r.cls     || '';
-  document.getElementById('edit_address').value = r.address || '';
-  editPhotoData = r.photo || '';
-  document.getElementById('editPhotoPreview').innerHTML = editPhotoData ? '<img src="' + editPhotoData + '" alt="Photo">' : 'No Photo';
-  editModal.classList.add('show');
+    currentEditIndex = i;
+    const r = records[i];
+    document.getElementById('edit_name').value    = r.name    || '';
+    document.getElementById('edit_father').value  = r.father  || '';
+    document.getElementById('edit_caste').value   = r.caste   || '';
+    document.getElementById('edit_gender').value  = r.gender  || '';
+    document.getElementById('edit_dob').value     = r.dob     || '';
+    document.getElementById('edit_cnic').value    = r.cnic    || '';
+    document.getElementById('edit_bform').value   = r.bform   || '';
+    document.getElementById('edit_contact').value = r.contact || '';
+    document.getElementById('edit_cls').value     = r.cls     || '';
+    document.getElementById('edit_address').value = r.address || '';
+    editPhotoData = r.photo || '';
+    document.getElementById('editPhotoPreview').innerHTML = editPhotoData ? '<img src="' + editPhotoData + '" alt="Photo">' : 'No Photo';
+    editModal.classList.add('show');
 }
+
 document.getElementById('edit_photo').addEventListener('change', async function(){
-  const file = this.files[0];
-  if(!file) return;
-  try{
-    editPhotoData = await compressImage(file, 420, 0.78);
-    document.getElementById('editPhotoPreview').innerHTML = '<img src="' + editPhotoData + '" alt="Photo">';
-  }catch(err){ toast('Failed to load image.'); }
+    const file = this.files[0];
+    if(!file) return;
+    try{
+        editPhotoData = await compressImage(file, 420, 0.78);
+        document.getElementById('editPhotoPreview').innerHTML = '<img src="' + editPhotoData + '" alt="Photo">';
+    }catch(err){
+        toast('Failed to load image.');
+    }
 });
+
 document.getElementById('saveEditBtn').addEventListener('click', () => {
-  if(currentEditIndex < 0) return;
-  const r = records[currentEditIndex];
-  r.name    = document.getElementById('edit_name').value.trim();
-  r.father  = document.getElementById('edit_father').value.trim();
-  r.caste   = document.getElementById('edit_caste').value.trim();
-  r.gender  = document.getElementById('edit_gender').value;
-  r.dob     = document.getElementById('edit_dob').value;
-  r.cnic    = document.getElementById('edit_cnic').value.trim();
-  r.bform   = document.getElementById('edit_bform').value.trim();
-  r.contact = document.getElementById('edit_contact').value.trim();
-  r.cls     = document.getElementById('edit_cls').value.trim();
-  r.address = document.getElementById('edit_address').value.trim();
-  r.photo   = editPhotoData;
-  if(!r.name || !r.father){ toast('Student Name and Father\'s Name are required.'); return; }
-  saveRecords();
-  render();
-  editModal.classList.remove('show');
-  toast('Record updated successfully.');
+    if(currentEditIndex < 0) return;
+    const r = records[currentEditIndex];
+    r.name    = document.getElementById('edit_name').value.trim();
+    r.father  = document.getElementById('edit_father').value.trim();
+    r.caste   = document.getElementById('edit_caste').value.trim();
+    r.gender  = document.getElementById('edit_gender').value;
+    r.dob     = document.getElementById('edit_dob').value;
+    r.cnic    = document.getElementById('edit_cnic').value.trim();
+    r.bform   = document.getElementById('edit_bform').value.trim();
+    r.contact = document.getElementById('edit_contact').value.trim();
+    r.cls     = document.getElementById('edit_cls').value.trim();
+    r.address = document.getElementById('edit_address').value.trim();
+    r.photo   = editPhotoData;
+    
+    if(!r.name || !r.father){
+        toast('Student Name and Father\'s Name are required.');
+        return;
+    }
+    saveRecords();
+    render();
+    editModal.classList.remove('show');
+    toast('Record updated successfully.');
 });
+
 document.getElementById('cancelEditBtn').addEventListener('click', () => editModal.classList.remove('show'));
 
 function deleteRecord(i){
-  if(!confirm('Are you sure you want to delete this record?')) return;
-  records.splice(i, 1);
-  saveRecords();
-  render();
-  toast('Record deleted successfully.');
+    if(!confirm('Are you sure you want to delete this record?')) return;
+    records.splice(i, 1);
+    saveRecords();
+    render();
+    toast('Record deleted successfully.');
 }
 
 document.getElementById('clearAllBtn').addEventListener('click', () => {
-  if(records.length === 0){ toast('No records available to delete.'); return; }
-  if(!confirm('This will permanently delete all local records. Continue?')) return;
-  records = [];
-  saveRecords();
-  render();
-  toast('All local records deleted.');
-});
+    if(records.length === 0){ toast('No records available to delete.'); return; }
+    if(!confirm('This will permanently delete all local records. Continue?')) return;
+    records = [];
+    saveRecords();
+    render();
+    toast('All local records deleted.');
+} );
 
 /* EXPORT TO EXCEL */
 function exportExcel(){
-  if(records.length === 0){ toast('No records available to export.'); return; }
-  const headers = ['Sr#','ID Card No','Student Name','Father Name','Caste','Gender','Date of Birth','CNIC No','B-Form','Contact','Class / Course','Address','Photograph'];
-  const rows = records.map((r, i) => [i+1, getCardId(r), r.name, r.father, r.caste, r.gender, r.dob, r.cnic, r.bform, r.contact, r.cls, r.address, r.photo || '']);
-  const aoa = [headers, ...rows];
-  const fileName = 'AL_Chemist_Student_Data_' + dateStamp();
-
-  if(window.XLSX && typeof XLSX.writeFile === 'function'){
-    const ws = XLSX.utils.aoa_to_sheet(aoa);
-    ws['!cols'] = [{wch:6},{wch:16},{wch:22},{wch:22},{wch:14},{wch:10},{wch:14},{wch:20},{wch:20},{wch:16},{wch:14},{wch:34},{wch:40}];
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, 'Student Data');
-    XLSX.writeFile(wb, fileName + '.xlsx');
-    toast('Excel file downloaded successfully.');
-  } else {
-    exportHtmlXls(aoa, fileName);
-  }
+    if(records.length === 0){ toast('No records available to export.'); return; }
+    const headers = ['Sr#','ID Card No','Student Name','Father Name','Caste','Gender','Date of Birth','CNIC No','B-Form','Contact','Class / Course','Address','Photograph'];
+    const rows = records.map((r, i) => [i+1, getCardId(r), r.name, r.father, r.caste, r.gender, r.dob, r.cnic, r.bform, r.contact, r.cls, r.address, r.photo || '']);
+    const aoa = [headers, ...rows];
+    const fileName = 'AL_Chemist_Student_Data_' + dateStamp();
+    
+    if(window.XLSX && typeof XLSX.writeFile === 'function'){
+        const ws = XLSX.utils.aoa_to_sheet(aoa);
+        ws['!cols'] = [{wch:6},{wch:16},{wch:22},{wch:22},{wch:14},{wch:10},{wch:14},{wch:20},{wch:20},{wch:16},{wch:14},{wch:34},{wch:40}];
+        const wb = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(wb, ws, 'Student Data');
+        XLSX.writeFile(wb, fileName + '.xlsx');
+        toast('Excel file downloaded successfully.');
+    } else {
+        exportHtmlXls(aoa, fileName);
+    }
 }
 
 function exportHtmlXls(aoa, fileName){
-  let html = '<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body><table border="1">';
-  aoa.forEach((row, ri) => {
-    html += '<tr>';
-    row.forEach(cell => {
-      const tag = ri === 0 ? 'th' : 'td';
-      html += '<' + tag + '>' + esc(cell) + '</' + tag + '>';
+    let html = '<html xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="UTF-8"></head><body><table border="1">';
+    aoa.forEach((row, ri) => {
+        html += '<tr>';
+        row.forEach(cell => {
+            const tag = ri === 0 ? 'th' : 'td';
+            html += '<' + tag + '>' + esc(cell) + '</' + tag + '>';
+        });
+        html += '</tr>';
     });
-    html += '</tr>';
-  });
-  html += '</table></body></html>';
-  const blob = new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel' });
-  const url  = URL.createObjectURL(blob);
-  const a    = document.createElement('a');
-  a.href = url;
-  a.download = fileName + '.xls';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-  toast('Excel file downloaded successfully.');
+    html += '</table></body></html>';
+    const blob = new Blob(['\ufeff' + html], { type: 'application/vnd.ms-excel' });
+    const url  = URL.createObjectURL(blob);
+    const a    = document.createElement('a');
+    a.href = url;
+    a.download = fileName + '.xls';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast('Excel file downloaded successfully.');
 }
 
 document.getElementById('exportBtn').addEventListener('click', exportExcel);
@@ -1664,6 +1253,5 @@ loadSavedAdminPic();
 loadRecords();
 showPreview();
 </script>
-
 </body>
 </html>
